@@ -1,0 +1,6 @@
+/api/news/agesci https://www.agesci.it/feed/ 200
+/api/news/pe https://pe.agesci.it/feed/ 200
+/api/news/fiordaliso https://fiordaliso.it/feed/ 200
+/api/news/cngei https://cngei.it/feed/ 200
+/api/news/sgdf https://sgdf.fr/feed/ 200
+/api/news/dpsg https://dpsg.de/de/rss.xml 200

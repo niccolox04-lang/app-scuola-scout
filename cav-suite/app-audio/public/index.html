@@ -1,0 +1,574 @@
+<!doctype html><html lang="it"><head>
+<script>
+/* CAV – diagnostica di avvio: se qualcosa non parte mostra il motivo invece di una schermata vuota */
+(function(){
+  function mostra(m){
+    if(document.getElementById('cavErr'))return;
+    var d=document.createElement('div');
+    d.id='cavErr';
+    d.setAttribute('role','alert');
+    d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:999;background:#3a0a1f;color:#fff;border:2px solid #ff3d8b;border-radius:16px;padding:14px 16px;font:600 14px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    d.innerHTML='<b style="font-size:15px">Qualcosa non è partito</b><br><span id="cavErrMsg"></span><br><br>'+
+      '<a href="https://cav-hub.netlify.app" style="color:#ffd23f;font-weight:800">Torna al sito CAV</a> &nbsp;·&nbsp; '+
+      '<a href="#" onclick="location.reload();return false" style="color:#2ef2c0;font-weight:800">Ricarica</a>';
+    (document.body||document.documentElement).appendChild(d);
+    document.getElementById('cavErrMsg').textContent=String(m||'errore sconosciuto');
+  }
+  window.addEventListener('error',function(e){
+    var t=e.target&&e.target.tagName;
+    if(t&&t!=='SCRIPT'&&t!=='LINK')return;
+    mostra(t?'Risorsa non caricata ('+(e.target.src||e.target.href||t)+'). Controlla la connessione.':(e.message||e.error));
+  },true);
+  window.addEventListener('unhandledrejection',function(e){mostra((e.reason&&e.reason.message)||e.reason);});
+  setTimeout(function(){
+    if(document.documentElement.dataset.ok!=='1')mostra('La pagina non si è avviata entro 12 secondi. Controlla la connessione e ricarica.');
+  },12000);
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#130b31"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@600;800;900&display=swap"><title>Cav Audio – dalla voce al testo</title>
+<style>
+/* =====================================================================
+   CAV – design system della suite (versione 2)
+   Identico in: hub, arena, audio, classics, materials. Modificare SOLO qui
+   e copiare il file in tutte le app (vedi CONFIGURAZIONE.md, sezione 10).
+   Tipografia: Bowlby One (titoli), Nunito (testi).
+   Scala: spaziature 4px, raggi 12/18/26px, ombre a 3 livelli.
+   ===================================================================== */
+
+:root {
+  /* Colori di base */
+  --cav-ink: #140a3c;
+  --cav-ink-2: #0d0630;
+  --cav-violet: #6d3df0;
+  --cav-violet-2: #4f2ba4;
+  --cav-pink: #ff3d8b;
+  --cav-yellow: #ffd23f;
+  --cav-mint: #2ef2c0;
+  /* Superfici */
+  --cav-surface: rgba(20, 12, 70, 0.78);
+  --cav-surface-2: rgba(31, 17, 112, 0.92);
+  --cav-card: #1f1170;
+  --cav-line: rgba(255, 255, 255, 0.14);
+  --cav-line-strong: rgba(109, 61, 240, 0.7);
+  /* Testo */
+  --cav-text: #ffffff;
+  --cav-muted: #cdc4f2;
+  --cav-faint: #9d93d0;
+  /* Forme */
+  --cav-radius-sm: 12px;
+  --cav-radius: 18px;
+  --cav-radius-lg: 26px;
+  /* Ombre e luci */
+  --cav-shadow-1: 0 2px 8px rgba(5, 2, 25, 0.35);
+  --cav-shadow-2: 0 10px 30px rgba(5, 2, 25, 0.5);
+  --cav-shadow-3: 0 24px 60px rgba(5, 2, 25, 0.65);
+  --cav-glow: 0 0 22px rgba(46, 242, 192, 0.35);
+  /* Movimento */
+  --cav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cav-fast: 0.18s;
+  --cav-slow: 0.55s;
+  /* Font */
+  --cav-display: "Bowlby One", Impact, "Arial Black", sans-serif;
+  --cav-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Scala tipografica */
+  --cav-fs-xs: 0.78rem;
+  --cav-fs-sm: 0.9rem;
+  --cav-fs-md: 1rem;
+  --cav-fs-lg: 1.2rem;
+  --cav-fs-xl: 1.6rem;
+  --cav-fs-2xl: clamp(2rem, 5vw, 3.2rem);
+  /* Spaziature */
+  --cav-s1: 4px; --cav-s2: 8px; --cav-s3: 12px; --cav-s4: 16px;
+  --cav-s5: 24px; --cav-s6: 32px; --cav-s7: 48px;
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh;
+  font-family: var(--cav-body); font-weight: 600; font-size: var(--cav-fs-md);
+  line-height: 1.55; color: var(--cav-text);
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(109, 61, 240, 0.55), transparent 60%),
+    radial-gradient(800px 500px at 110% 110%, rgba(255, 61, 139, 0.35), transparent 60%),
+    linear-gradient(160deg, #3a14a8 0%, var(--cav-ink) 55%, #5a0f72 100%) fixed;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+::selection { background: var(--cav-mint); color: var(--cav-ink); }
+h1, h2, h3, .cav-display { font-family: var(--cav-display); font-weight: 400; letter-spacing: 0.2px; line-height: 1.15; margin: 0 0 var(--cav-s2); }
+h1 { font-size: var(--cav-fs-2xl); }
+h2 { font-size: var(--cav-fs-xl); }
+h3 { font-size: var(--cav-fs-lg); }
+p { margin: 0 0 var(--cav-s3); color: var(--cav-muted); }
+a { color: var(--cav-yellow); text-underline-offset: 3px; transition: color var(--cav-fast); }
+a:hover { color: #fff2b0; }
+small, .cav-small { font-size: var(--cav-fs-sm); color: var(--cav-muted); }
+:focus-visible { outline: 3px solid var(--cav-mint); outline-offset: 3px; border-radius: 10px; }
+
+/* ---------- Pulsanti ---------- */
+.cav-btn, button.cav-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--cav-s2);
+  min-height: 44px; padding: 10px 20px; border: 0; border-radius: 999px;
+  font-family: var(--cav-body); font-weight: 900; font-size: var(--cav-fs-md);
+  color: var(--cav-ink); background: var(--cav-yellow);
+  box-shadow: 0 6px 0 #b08a14, var(--cav-shadow-2);
+  cursor: pointer; text-decoration: none; position: relative; overflow: hidden;
+  transition: transform var(--cav-fast) var(--cav-ease), box-shadow var(--cav-fast) var(--cav-ease), filter var(--cav-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.cav-btn:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 8px 0 #b08a14, 0 14px 26px rgba(0, 0, 0, 0.35); }
+.cav-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b08a14; }
+.cav-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; filter: none; }
+.cav-btn--pink { background: var(--cav-pink); color: #fff; box-shadow: 0 6px 0 #b0225a, var(--cav-shadow-2); }
+.cav-btn--pink:hover { box-shadow: 0 8px 0 #b0225a, 0 14px 26px rgba(0, 0, 0, 0.35); }
+.cav-btn--ghost { background: rgba(255, 255, 255, 0.04); color: #fff; box-shadow: inset 0 0 0 2px var(--cav-line); }
+.cav-btn--ghost:hover { box-shadow: inset 0 0 0 2px var(--cav-mint), var(--cav-glow); }
+.cav-btn--small { min-height: 36px; padding: 6px 14px; font-size: var(--cav-fs-sm); }
+.cav-btn--shine::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+}
+.cav-btn--shine:hover::after { transform: translateX(120%); transition: transform 0.9s var(--cav-ease); }
+
+/* ---------- Schede e superfici ---------- */
+.cav-card {
+  background: linear-gradient(180deg, var(--cav-surface-2), var(--cav-surface));
+  border: 2px solid var(--cav-line-strong);
+  border-radius: var(--cav-radius-lg);
+  padding: var(--cav-s5);
+  box-shadow: var(--cav-shadow-2);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s var(--cav-ease), box-shadow 0.25s var(--cav-ease), border-color 0.25s;
+}
+.cav-card--hover:hover { transform: translateY(-5px); border-color: var(--cav-mint); box-shadow: var(--cav-shadow-2), var(--cav-glow); }
+.cav-surface { background: var(--cav-surface); border: 1px solid var(--cav-line); border-radius: var(--cav-radius); padding: var(--cav-s4); }
+.cav-divider { height: 1px; background: var(--cav-line); margin: var(--cav-s4) 0; border: 0; }
+
+/* ---------- Campi ---------- */
+input, select, textarea {
+  font-family: var(--cav-body); font-weight: 700; font-size: 16px;
+  color: var(--cav-text); background: rgba(13, 6, 48, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.22); border-radius: var(--cav-radius-sm);
+  padding: 11px 13px; width: 100%; min-height: 44px; box-sizing: border-box;
+  transition: border-color var(--cav-fast), box-shadow var(--cav-fast);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cav-mint); box-shadow: var(--cav-glow); }
+input::placeholder, textarea::placeholder { color: var(--cav-faint); }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.6; }
+label { font-weight: 800; font-size: var(--cav-fs-sm); color: var(--cav-muted); }
+
+/* ---------- Badge, pillole, stati ---------- */
+.cav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  font-weight: 900; font-size: var(--cav-fs-xs); color: var(--cav-ink);
+  background: var(--cav-mint); box-shadow: 0 0 14px rgba(46, 242, 192, 0.35);
+}
+.cav-pill--muted { background: rgba(255, 255, 255, 0.1); color: var(--cav-text); box-shadow: none; }
+.cav-pill--danger { background: var(--cav-pink); color: #fff; box-shadow: none; }
+.cav-empty { text-align: center; padding: var(--cav-s6) var(--cav-s4); color: var(--cav-muted); }
+.cav-empty b { display: block; font-family: var(--cav-display); font-weight: 400; color: var(--cav-yellow); font-size: var(--cav-fs-lg); margin-bottom: var(--cav-s2); }
+
+/* ---------- Caricamento ---------- */
+.cav-skeleton {
+  border-radius: var(--cav-radius); min-height: 90px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%; animation: cav-skel 1.4s linear infinite;
+}
+@keyframes cav-skel { to { background-position: -200% 0; } }
+
+/* ---------- Messaggi di stato ---------- */
+.cav-alert { border-radius: var(--cav-radius-sm); padding: var(--cav-s3) var(--cav-s4); font-weight: 800; border: 1px solid; }
+.cav-alert--ok { background: rgba(46, 242, 192, 0.12); border-color: rgba(46, 242, 192, 0.5); color: var(--cav-mint); }
+.cav-alert--err { background: rgba(255, 61, 139, 0.12); border-color: rgba(255, 61, 139, 0.55); color: #ffb3cc; }
+.cav-alert--info { background: rgba(255, 210, 63, 0.1); border-color: rgba(255, 210, 63, 0.45); color: #fff8d6; }
+
+/* ---------- Finestre modali ---------- */
+.cav-modal-ov { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: var(--cav-s4); background: rgba(8, 4, 30, 0.72); backdrop-filter: blur(5px); animation: cav-fade 0.3s ease both; }
+.cav-modal { width: min(460px, 100%); max-height: 92vh; overflow: auto; animation: cav-pop 0.45s var(--cav-ease) both; }
+
+/* ---------- Titoli e decorazioni ---------- */
+.cav-title-shine {
+  background: linear-gradient(90deg, var(--cav-yellow), #fff7c2, var(--cav-yellow), var(--cav-mint));
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: cav-shine 6s linear infinite;
+}
+.cav-dots::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35;
+  background: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px) 0 0 / 34px 34px;
+  animation: cav-drift 14s linear infinite;
+}
+
+/* ---------- Animazioni ---------- */
+@keyframes cav-shine { to { background-position: 300% 0; } }
+@keyframes cav-drift { to { background-position: 34px 68px; } }
+@keyframes cav-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes cav-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes cav-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes cav-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cav-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(46, 242, 192, 0.55); } 50% { box-shadow: 0 0 0 12px rgba(46, 242, 192, 0); } }
+.cav-enter { animation: cav-rise var(--cav-slow) var(--cav-ease) both; }
+.cav-enter-2 { animation-delay: 0.08s; }
+.cav-enter-3 { animation-delay: 0.16s; }
+.cav-enter-4 { animation-delay: 0.24s; }
+.cav-float { animation: cav-float 5s ease-in-out infinite; }
+.cav-pop { animation: cav-pop 0.5s var(--cav-ease) both; }
+.cav-pulse { animation: cav-pulse 2.2s ease-in-out infinite; }
+
+/* ---------- Scorrimento ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--cav-violet); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  :root { --cav-s5: 18px; --cav-s6: 24px; }
+  .cav-card { padding: var(--cav-s4); border-radius: var(--cav-radius); }
+  .cav-btn { min-height: 48px; }
+}
+
+/* ---------- Riduzione del movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+  }
+}
+
+
+:root{--ink:#130b31;--pan:#f8f5ff;--vio:#7650e9;--pur:#4f2ba4;--pink:#f33f87;--yel:#ffd04d;--mut:#766f91}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:600 16px Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#160a38,#32146d 55%,#1a0d45) fixed}
+[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px max(14px,calc((100vw - 1100px)/2));background:#120a30ee;border-bottom:2px solid #ffffff24;backdrop-filter:blur(10px)}
+.logo{font-weight:900;font-size:1.4rem;color:var(--yel);margin-right:auto;text-decoration:none}
+header a.n{color:#fff;text-decoration:none;font-weight:900;padding:7px 14px;border-radius:999px}header a.on{background:var(--yel);color:var(--ink)}
+main{width:min(1100px,calc(100% - 20px));margin:18px auto 40px}.card{background:var(--pan);border:3px solid var(--ink);border-radius:20px;padding:18px;box-shadow:6px 7px 0 #130b31b8;margin-bottom:18px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1;color:var(--yel);margin:6px 0 10px}h2{font-size:1.2rem;color:var(--pur);margin:0 0 10px}p{margin:6px 0}
+.btn{border:3px solid var(--ink);border-radius:12px;background:var(--yel);color:var(--ink);font-weight:900;padding:8px 14px;box-shadow:2px 3px 0 var(--ink);text-decoration:none;display:inline-block}.btn:active{transform:translate(2px,2px);box-shadow:none}.btn.pri{background:var(--pink);color:#fff}.btn.gh{background:#fff}.btn.sm{padding:4px 10px;font-size:.85rem}.btn:disabled{opacity:.55}
+input,select,textarea{border:3px solid var(--ink);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);font-weight:700;max-width:100%}label{display:block;font-weight:900;font-size:.88rem;margin-top:10px}label input,label select{width:100%;margin-top:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.hint{color:var(--mut);font-size:.88rem;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.hero{color:#fff}.hero p{font-size:1.05rem;max-width:520px}.drop{border:3px dashed var(--pur);border-radius:16px;padding:20px;background:#eeeaff;text-align:center;margin-top:12px}body.over .drop{border-color:var(--pink);background:#ffe5ef}
+.msg{margin-bottom:14px;border-radius:12px;padding:10px 14px;font-weight:900;background:#eeeaff;border:3px solid var(--vio);color:var(--pur)}.msg.err{background:#ffe0ed;border-color:#d02669;color:#8d1240}
+.bar{height:14px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d8ae,var(--yel));transition:width .3s}
+ul{list-style:none;margin:0;padding:0}.li{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:2px solid #d9d2f5}.li>div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ed{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.ed{grid-template-columns:1fr}}
+audio{width:100%;margin:8px 0}#segs{max-height:62vh;overflow:auto;border:3px solid var(--ink);border-radius:14px;background:#fff;margin-top:8px}
+.seg{display:grid;grid-template-columns:auto auto 1fr;gap:8px;padding:7px 10px;border-bottom:1px solid #e6e0fa;align-items:baseline}.seg.on{background:#fff3c4}.seg.hit{background:#d9f7ec}.seg .t{border:0;background:#eeeaff;color:var(--pur);border-radius:8px;font-weight:900;padding:2px 7px}.seg .sp{color:var(--pink);cursor:pointer}.seg .x{line-height:1.5;outline:0}
+#chat{display:flex;flex-direction:column;height:min(78vh,720px)}#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+.m{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;background:#fff;white-space:pre-wrap;max-width:94%}.m.u{align-self:flex-end;background:var(--vio);color:#fff}.m.e{border-color:#d02669;background:#ffe0ed}
+.df{font-size:.84rem;border-left:4px solid var(--yel);padding:2px 8px;margin:4px 0;background:#fffbea}.df s{color:#a33}.df b{color:#086851}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{border:2px solid var(--ink);border-radius:999px;background:#fff;padding:3px 10px;font-weight:900;font-size:.82rem}
+dialog{border:3px solid var(--ink);border-radius:18px;background:var(--pan);color:var(--ink);max-width:460px;width:calc(100% - 28px)}dialog::backdrop{background:#0008}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+/* Tocco comodo su telefono e menu che non esce dallo schermo */
+.btn,header a.n{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.btn.sm{min-height:44px;min-width:44px}
+header{flex-wrap:wrap}
+@media(max-width:480px){header{padding:8px 10px;gap:4px;flex-wrap:nowrap}.logo{font-size:1.05rem;white-space:nowrap}header a.n{padding:6px 9px;font-size:.92rem}.btn.sm{min-width:40px;padding:6px 8px}.card .btn.pri{width:100%}}
+@media(max-width:360px){.logo{font-size:.95rem}header a.n{padding:6px 7px;font-size:.85rem}}
+.li{min-height:48px}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+@media(pointer:coarse),(max-width:640px){.chip{min-height:40px;padding:0 14px;display:inline-flex;align-items:center}.t{min-height:40px;min-width:56px;display:inline-flex;align-items:center;justify-content:center}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main>section:not([hidden]),main>.card{animation:cav-rise .55s var(--cav-ease) both}
+
+/* Tutorial */
+.tut-ov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(8,4,30,.72);backdrop-filter:blur(4px);animation:cav-fade .3s ease both}
+.tut-ov[hidden]{display:none}
+.tut-bx{width:min(460px,100%);background:linear-gradient(180deg,#241a80,#140a3c);border:2px solid var(--mint);border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:cav-pop .45s var(--cav-ease) both}
+.tut-ic{font-size:3.2rem;animation:cav-pop .5s var(--cav-ease) both}
+.tut-tt{font-family:var(--cav-display);font-size:1.4rem;color:var(--cav-yellow);margin:8px 0}
+.tut-tx{color:#f1edff;margin:0 0 16px;line-height:1.5}
+.tut-pt{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.tut-pt i{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.25);transition:all .3s var(--cav-ease)}
+.tut-pt i.on{width:26px;background:var(--mint)}
+.tut-ac{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tut-ac .r{display:flex;gap:8px;margin-left:auto}
+@media (prefers-reduced-motion: reduce){.tut-ov,.tut-bx,.tut-ic{animation:none!important}}
+/* Contrasto: le schede sono chiare, quindi il testo secondario del tema scuro (lilla chiaro) non si leggeva */
+.card p,.card label,.card small,.drop p{color:#3d3270}.card .hint{color:#4a4080}#aiuto{color:#130b31;font-weight:900}.card.hero p{color:#e4defa}
+</style></head><body>
+<header><a class="logo" href="#/">Cav Audio</a><a class="n" href="#/" id="n1">Trascrivi</a><a class="n" href="#/e" id="n2">Editor</a><button class="btn sm gh" id="aiuto" aria-label="Come si usa Cav Audio">?</button>
+<button class="btn sm gh" id="gear" aria-label="Impostazioni">⚙</button></header>
+<div id="gate" style="position:fixed;inset:0;display:grid;place-items:center;background:#140a3c;color:#ffd04d;font:900 1.2rem system-ui;z-index:99">Verifica accesso…</div>
+<main><div id="msg"></div>
+<section id="p1"><div class="card hero" style="background:none;border:0;box-shadow:none;padding:0"><h1>Parla.<br>Al testo<br>pensiamo noi.</h1><p>Registra o carica audio e video. Poi correggi il testo parlando con l'IA.</p></div>
+<div class="card"><h2>Nuova trascrizione</h2><div class="drop"><p>Trascina qui i file, incollali o scegli dal dispositivo.</p><button class="btn" id="pick">Scegli file</button> <button class="btn pri" id="rec">● Registra</button><p class="hint" id="rt"></p></div><ul id="q"></ul>
+<div class="grid"><label>Lingua parlata<select id="lang"></select></label><label>Nomi e parole difficili (virgola)<input id="hint" placeholder="Rossi, Netlify, API"></label></div>
+<div class="row"><button class="btn pri" id="go">Trascrivi</button><button class="btn gh" id="stop" hidden>Annulla</button></div><div class="bar" id="pb" hidden><i></i></div></div>
+<div class="card"><h2>Le tue trascrizioni</h2><input id="hf" placeholder="Cerca per titolo o contenuto" style="width:100%"><div id="hl"></div><div class="row"><button class="btn sm gh" id="hexp">Esporta backup</button><button class="btn sm gh" id="himp">Importa backup</button><input type="file" id="hfile" accept=".json" hidden></div><p class="hint" id="dove"></p></div></section>
+<section id="p2" hidden><div class="ed"><div class="card"><div class="row" style="margin:0"><input id="ttl" aria-label="Titolo" style="flex:1"><button class="btn sm gh" id="cp">Copia</button><select id="ex" aria-label="Esporta"><option value="">Esporta…</option><option>txt</option><option>md</option><option>srt</option><option>vtt</option></select></div><div class="hint" id="stat" style="margin-top:6px"></div>
+<audio id="aud" controls></audio><div class="row" style="margin:0"><input id="find" placeholder="Cerca nel testo" style="flex:1;min-width:120px"><input id="rep" placeholder="Sostituisci con" style="flex:1;min-width:120px"><button class="btn sm" id="rall">Sostituisci</button></div><ul id="segs"></ul><p class="hint">Tocca l'orario per ascoltare, scrivi sul testo per correggere, tocca il parlante per rinominarlo.</p></div>
+<div class="card" id="chat"><div class="row" style="margin:0 0 6px"><h2 style="margin:0;flex:1">Chat IA</h2><button class="btn sm gh" id="undo">↶ Annulla modifica</button></div><div id="log"></div><div class="chips" id="chips"></div><div class="row" style="margin:0"><textarea id="in" rows="2" style="flex:1" placeholder="Es. Correggi gli errori e togli gli intercalari"></textarea><button class="btn pri" id="send">Invia</button></div></div></div></section></main>
+<dialog id="dlg"><h2>Account</h2><p class="hint" id="acc"></p><p class="hint">Le richieste IA passano dal servizio sicuro di CAV: nessuna chiave resta nel tuo browser.</p><p class="hint">L'audio e il testo che invii vengono elaborati da fornitori esterni di intelligenza artificiale: non registrare né scrivere dati personali o sensibili di altre persone. <a href="https://cav-hub.netlify.app/informativa.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://cav-hub.netlify.app/termini.html" target="_blank" rel="noopener">Termini e regole</a> · <a href="https://cav-hub.netlify.app/contatti.html" target="_blank" rel="noopener">Contatti</a></p><div class="row"><button class="btn gh" id="kx">Chiudi</button><button class="btn pri" id="out">Esci</button></div></dialog>
+<input type="file" id="fi" multiple accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.mp4,.mov,.aac,.flac,.amr,.3gp" hidden>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=" crossorigin="anonymous"></script>
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const CAV={URL:'https://leiulwaaexzixkiemamq.supabase.co',KEY:'sb_publishable_ST9eYkxiX5l8q9v3SOlp4w_4Xqek_aL',HUB:'https://cav-hub.netlify.app'};
+const SB=window.supabase.createClient(CAV.URL,CAV.KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const FN=CAV.URL+'/functions/v1',ANON=CAV.KEY;let ACCOUNT='';
+window.CAV_SB_CLIENT=SB;
+async function tok(){const{data}=await SB.auth.getSession();if(!data.session)throw Error('Sessione scaduta: torna sul sito CAV e riapri Cav Audio.');return data.session.access_token}
+(async()=>{try{localStorage.removeItem('tk')}catch{}
+ const passaggio=sessionStorage.getItem('cav_passaggio');if(passaggio){sessionStorage.removeItem('cav_passaggio');await SB.auth.setSession(JSON.parse(passaggio))}
+ const{data}=await SB.auth.getSession();
+ if(!data.session){location.replace(CAV.HUB+'/?app=audio');return}
+ ACCOUNT=data.session.user.email||'';UID=data.session.user.id;leggiLocale();route();stato();$('#gate')?.remove();document.documentElement.dataset.ok='1';
+ await scaricaAccount();if(!cur||$('#p2').hidden)route();
+})();
+let H=[],Q=[],cur,blobs={},U=[],ac,busy=0,UID='';
+const LG={'':'Rileva in automatico',it:'Italiano',en:'Inglese',es:'Spagnolo',fr:'Francese',de:'Tedesco',pt:'Portoghese',nl:'Olandese',pl:'Polacco',ru:'Russo',ja:'Giapponese',zh:'Cinese',ar:'Arabo'};
+$('#lang').innerHTML=Object.entries(LG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const fmt=t=>{t=Math.round(t||0);const h=t/3600|0;return(h?h+':':'')+String(t%3600/60|0).padStart(h?2:1,'0')+':'+String(t%60).padStart(2,'0')};
+const hms=(t,c)=>{const p=(n,l=2)=>String(n).padStart(l,'0');return`${p(t/3600|0)}:${p(t%3600/60|0)}:${p(t%60|0)}${c}${p(Math.round(t%1*1000),3)}`};
+// ---- conservazione: copia sul dispositivo separata per utente + copia nell'account (tabella audio_trascrizioni)
+const K=()=>'th:'+UID,KS=()=>'th-sync:'+UID;
+const save=()=>{if(!UID)return;try{localStorage.setItem(K(),JSON.stringify(H))}catch{say('Memoria del browser piena: esporta un backup e cancella qualche trascrizione.',1)}pianifica()};
+let CLOUD=false,NOTO=new Map(),tSync,inCorso=false;
+function leggiLocale(){try{const vecchio=localStorage.getItem('th');if(vecchio&&!localStorage.getItem(K()))localStorage.setItem(K(),vecchio);localStorage.removeItem('th')}catch{}
+ try{H=JSON.parse(localStorage.getItem(K())||'[]')}catch{H=[]}}
+function stato(){const e=$('#dove');if(e)e.textContent=CLOUD?'Il testo è salvato nel tuo account CAV. L\'audio non viene conservato.':'Il testo è salvato solo su questo dispositivo. L\'audio non viene conservato.'}
+function pianifica(){if(!CLOUD)return;clearTimeout(tSync);tSync=setTimeout(sincronizza,900)}
+function ricorda(){try{localStorage.setItem(KS(),JSON.stringify([...NOTO.keys()]))}catch{}}
+async function sincronizza(){if(!CLOUD)return;if(inCorso)return pianifica();inCorso=true;
+ try{const su=H.filter(r=>NOTO.get(r.id)!==JSON.stringify(r)).map(r=>({id:r.id,data:JSON.parse(JSON.stringify(r)),updated_at:new Date().toISOString()}));
+  if(su.length){const{error}=await SB.from('audio_trascrizioni').upsert(su,{onConflict:'user_id,id'});if(error)throw error;su.forEach(x=>NOTO.set(x.id,JSON.stringify(x.data)))}
+  for(const id of [...NOTO.keys()])if(!H.some(r=>r.id===id)){const{error}=await SB.from('audio_trascrizioni').delete().eq('id',id);if(error)throw error;NOTO.delete(id)}
+  ricorda()}
+ catch{say('Salvataggio nell\'account non riuscito: la copia resta su questo dispositivo.',1)}finally{inCorso=false}}
+async function scaricaAccount(){try{const{data,error}=await SB.from('audio_trascrizioni').select('id,data').order('updated_at',{ascending:false});if(error)throw error;
+  let gia=[];try{gia=JSON.parse(localStorage.getItem(KS())||'[]')}catch{}
+  const remoti=new Map((data||[]).map(x=>[x.id,x.data]));
+  // cancellate da un altro dispositivo: erano gia' sincronizzate e non ci sono piu'
+  H=H.filter(r=>remoti.has(r.id)||!gia.includes(r.id));
+  for(const[id,d]of remoti){const i=H.findIndex(r=>r.id===id);if(i<0)H.push(d);else H[i]=d}
+  H.sort((a,b)=>String(b.date).localeCompare(String(a.date)));NOTO=new Map([...remoti].map(([id,d])=>[id,JSON.stringify(H.find(r=>r.id===id))]));CLOUD=true;save()}
+ catch{CLOUD=false}stato()}
+function say(t,e){const m=$('#msg');m.innerHTML='';if(t){const d=document.createElement('div');d.className='msg'+(e?' err':'');d.textContent=t;m.append(d);scrollTo({top:0,behavior:'smooth'})}}
+// ---- routing: 2 sezioni
+function route(){if(!UID)return;const h=location.hash.slice(2).split('/'),r=h[0]=='t'?H.find(x=>x.id==h[1]):h[0]=='e'?H[0]:0,e=!!r;if(h[0]=='t'&&!r)return location.hash='#/';
+$('#p1').hidden=e;$('#p2').hidden=!e;$('#n1').classList.toggle('on',!e);$('#n2').classList.toggle('on',e);say('');if(e)view(r);else lib();scrollTo(0,0)}
+addEventListener('hashchange',route);
+// ---- impostazioni
+$('#gear').onclick=()=>{$('#acc').textContent=ACCOUNT?('Accesso come '+ACCOUNT):'';$('#dlg').showModal()};$('#kx').onclick=()=>$('#dlg').close();
+$('#out').onclick=async()=>{await fetch('/.netlify/functions/sessione',{method:'DELETE',headers:{authorization:'Bearer '+((await SB.auth.getSession()).data.session?.access_token??'')}}).catch(()=>{});await SB.auth.signOut({scope:'local'});location.replace(CAV.HUB)};
+// ---- file e registrazione
+const MT={mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav',ogg:'audio/ogg',opus:'audio/ogg',webm:'audio/webm',mp4:'video/mp4',mov:'video/quicktime',aac:'audio/aac',flac:'audio/flac',amr:'audio/amr','3gp':'video/3gpp'};
+function add(fs){let bad=0;for(let f of fs){const e=(f.name.split('.').pop()||'').toLowerCase();if(!f.type&&MT[e])f=new File([f],f.name,{type:MT[e]});if(!/^(audio|video)\//.test(f.type)){bad++;continue}Q.push({id:crypto.randomUUID(),f,st:'in attesa'})}rq();if(location.hash!='#/')location.hash='#/';if(bad)say(bad+' file ignorati: servono audio o video.',1)}
+function rq(){const u=$('#q');u.innerHTML='';Q.forEach(it=>{const li=document.createElement('li');li.className='li';li.innerHTML='<div></div><span class="hint"></span><button class="btn sm gh" aria-label="Rimuovi">✕</button>';li.children[0].textContent=it.f.name;li.children[1].textContent=`${(it.f.size/1e6).toFixed(1)} MB · ${it.st}`;li.children[2].onclick=()=>{if(!busy){Q=Q.filter(x=>x!=it);rq()}};u.append(li)})}
+$('#pick').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{add([...e.target.files]);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('over');if(e.dataTransfer.files.length)add([...e.dataTransfer.files])});addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)add(f)});
+let mr,ch,tk,t0;$('#rec').onclick=async()=>{if(mr&&mr.state!='inactive')return mr.stop();
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return say('Questo browser non può registrare: carica un file.',1);let s;
+try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return say(e.name=='NotAllowedError'?'Microfono bloccato: consentilo dal lucchetto accanto all\'indirizzo.':'Non riesco ad accedere al microfono ('+e.name+').',1)}
+const ty=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'';mr=new MediaRecorder(s,ty?{mimeType:ty}:{});ch=[];mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+mr.onstop=()=>{clearInterval(tk);s.getTracks().forEach(t=>t.stop());$('#rec').textContent='● Registra';$('#rt').textContent='';const m=(mr.mimeType||ty||'audio/webm').split(';')[0];if(!ch.length)return say('Registrazione vuota: riprova.',1);add([new File(ch,'Registrazione '+new Date().toLocaleString('it-IT').replace(/[/:]/g,'-').replace(', ',' ')+(m.includes('mp4')?'.m4a':m.includes('ogg')?'.ogg':'.webm'),{type:m})])};
+mr.start(1000);t0=Date.now();$('#rec').textContent='■ Fine';tk=setInterval(()=>$('#rt').textContent='Registro… '+fmt((Date.now()-t0)/1e3),300)};
+// ---- trascrizione: spezza in blocchi da ~150 s tagliando nei silenzi, 3 in parallelo, con retry
+function wav(d,sr){const b=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+d.length*2,1);w(8,'WAVEfmt ');b.setUint32(16,16,1);b.setUint16(20,1,1);b.setUint16(22,1,1);b.setUint32(24,sr,1);b.setUint32(28,sr*2,1);b.setUint16(32,2,1);b.setUint16(34,16,1);w(36,'data');b.setUint32(40,d.length*2,1);d.forEach((v,i)=>b.setInt16(44+i*2,Math.max(-1,Math.min(1,v))*32767,1));return new Blob([b],{type:'audio/wav'})}
+async function chunks(f){const c=new(window.AudioContext||webkitAudioContext)();let b;try{b=await c.decodeAudioData(await f.arrayBuffer())}catch{throw Error('Non riesco a leggere questo file. Prova MP3, WAV o MP4.')}c.close();
+const sr=16e3,oc=new OfflineAudioContext(1,Math.ceil(b.duration*sr),sr),s=oc.createBufferSource();s.buffer=b;s.connect(oc.destination);s.start();const d=(await oc.startRendering()).getChannelData(0),L=150*sr,fr=sr/10,out=[];let a=0;
+while(a<d.length){let e=Math.min(a+L,d.length);if(d.length-e>10*sr){let best=1e9,bp=e;for(let p=e-8*sr;p<e;p+=fr){let en=0;for(let i=p;i<p+fr;i+=8)en+=d[i]*d[i];if(en<best){best=en;bp=p+fr/2}}e=bp|0}out.push({b:wav(d.subarray(a,e),sr),off:a/sr});a=e}return out}
+const aborted=()=>{if(ac.signal.aborted)throw new DOMException('','AbortError')};
+async function tc(b,o){let err;for(let t=0;t<4;t++){if(t)await sleep(2500*t);aborted();
+ try{const r=await fetch(FN+'/trascrivi?'+new URLSearchParams({lang:o.lang||'',hint:o.hint||''}),{method:'POST',headers:{'content-type':'audio/wav',Authorization:'Bearer '+await tok(),apikey:ANON},body:b,signal:ac.signal});
+  if(r.ok)return(await r.json()).segments||[];err=r.status;
+  if(r.status==401)throw Error('Sessione scaduta: torna sul sito CAV e riapri Cav Audio.');
+  if(r.status==429)throw Error('Hai raggiunto il limite di richieste per ora. Riprova più tardi.');
+ }catch(e){if(e.name=='AbortError'||/Sessione|limite/.test(e.message))throw e}}
+ throw Error(err==503?'Servizi occupati. Riprova tra un minuto.':'Trascrizione non riuscita ('+err+').')}
+async function pool(n,a,fn){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<a.length&&!ac.signal.aborted)await fn(a[i],i++)}))}
+async function run(it,o,n,N){it.st='preparo l\'audio…';rq();const ps=await chunks(it.f),res=[];let k=0;
+await pool(3,ps,async(p,i)=>{const r=await tc(p.b,o);res[i]=r.map(s=>({...s,s:s.s+p.off,e:s.e+p.off}));it.st=`trascrivo ${++k}/${ps.length}`;rq();$('#pb i').style.width=(n+k/ps.length)/N*100+'%'});aborted();
+let g=res.flat().filter(s=>s&&s.t);return g.filter((s,i)=>!(i&&s.t==g[i-1].t))}
+$('#go').onclick=async()=>{if(busy)return;if(!Q.length)return say('Aggiungi un file o fai una registrazione.',1);say('');const o={lang:$('#lang').value,hint:$('#hint').value.trim().slice(0,400)};ac=new AbortController();busy=1;$('#go').hidden=true;$('#stop').hidden=false;$('#pb').hidden=false;
+const L=Q.filter(x=>x.st!='fatto');let last;for(const[n,it]of L.entries()){try{const segs=await run(it,o,n,L.length);if(!segs.length)throw Error('Nessun parlato riconosciuto in questo file.');
+const r={id:it.id,name:it.f.name.replace(/\.[^.]+$/,''),date:new Date().toISOString(),dur:segs.at(-1).e||segs.at(-1).s,segs,chat:[]};blobs[r.id]=it.f;H.unshift(r);save();it.st='fatto';last=r;rq()}catch(e){it.st='errore';rq();if(e.name=='AbortError'){say('Trascrizione annullata.');break}say(it.f.name+': '+e.message,1)}}
+busy=0;$('#go').hidden=false;$('#stop').hidden=true;$('#pb').hidden=true;if(last){Q=Q.filter(x=>x.st!='fatto');rq();location.hash='#/t/'+last.id}};$('#stop').onclick=()=>ac.abort();
+// ---- libreria
+function lib(){const q=$('#hf').value.toLowerCase(),L=$('#hl');L.innerHTML='';const l=H.filter(r=>!q||(r.name+r.segs.map(s=>s.t).join(' ')).toLowerCase().includes(q));if(!l.length)L.innerHTML='<p class="hint">Nessuna trascrizione.</p>';
+l.forEach(r=>{const d=document.createElement('div');d.className='li';d.innerHTML='<div><b></b><br><span class="hint"></span></div><a class="btn sm">Apri</a><button class="btn sm gh" aria-label="Elimina">✕</button>';d.querySelector('b').textContent=r.name;d.querySelector('.hint').textContent=new Date(r.date).toLocaleDateString('it-IT')+' · '+fmt(r.dur);d.querySelector('a').href='#/t/'+r.id;d.querySelector('button').onclick=()=>{if(confirm('Eliminare «'+r.name+'»?')){H=H.filter(z=>z!=r);save();lib()}};L.append(d)})}
+$('#hf').oninput=lib;const dl=(n,t,ty='text/plain')=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ty+';charset=utf-8'}));a.download=n;a.click()};
+$('#hexp').onclick=()=>dl('cav-audio-backup.json',JSON.stringify(H),'application/json');$('#himp').onclick=()=>$('#hfile').click();
+$('#hfile').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());H=[...n.filter(x=>x.id&&x.segs&&!H.some(h=>h.id==x.id)),...H];save();lib()}catch{say('File di backup non valido.',1)}};
+// ---- editor
+function view(r){cur=r;U=[];r.chat=r.chat||[];$('#ttl').value=r.name;const a=$('#aud');a.hidden=!blobs[r.id];if(blobs[r.id])a.src=URL.createObjectURL(blobs[r.id]);segs();stat();log();chips()}
+function stat(){const w=cur.segs.map(s=>s.t).join(' ').split(/\s+/).filter(Boolean).length;$('#stat').textContent=`${w} parole · ${fmt(cur.dur)} · lettura ${Math.max(1,Math.round(w/200))} min`}
+function segs(hit=[]){const L=$('#segs');L.innerHTML='';cur.segs.forEach((s,i)=>{const li=document.createElement('li');li.className='seg'+(hit.includes(i)?' hit':'');li.innerHTML='<button class="t"></button><b class="sp"></b><span class="x" contenteditable></span>';const[t,sp,x]=li.children;t.textContent=fmt(s.s);
+t.onclick=()=>{const a=$('#aud');if(!a.hidden){a.currentTime=s.s;a.play()}};sp.textContent=s.sp||'';sp.onclick=()=>{if(!s.sp)return;const n=prompt('Nome per «'+s.sp+'»',s.sp);if(n){const o=s.sp;cur.segs.forEach(z=>{if(z.sp==o)z.sp=n});save();segs()}};x.textContent=s.t;x.oninput=()=>{s.t=x.textContent;save();stat()};s._li=li;L.append(li)})}
+$('#aud').ontimeupdate=e=>{const t=e.target.currentTime;cur?.segs.forEach((s,i,A)=>s._li?.classList.toggle('on',t>=s.s&&t<(A[i+1]?A[i+1].s:s.e+1)))};
+$('#ttl').oninput=e=>{cur.name=e.target.value;save()};
+$('#find').oninput=e=>{const q=e.target.value.toLowerCase();cur.segs.forEach(s=>s._li.classList.toggle('hit',!!q&&(s.t+(s.sp||'')).toLowerCase().includes(q)))};
+$('#rall').onclick=()=>{const f=$('#find').value;if(!f)return say('Scrivi la parola da cercare.',1);U.push(JSON.stringify(cur.segs));let n=0;cur.segs.forEach(s=>{const p=s.t.split(f);n+=p.length-1;s.t=p.join($('#rep').value)});save();segs();say(n+' sostituzioni fatte.')};
+const lines=r=>r.segs.map((s,i)=>`[${i}] ${fmt(s.s)} ${s.sp?s.sp+': ':''}${s.t}`);
+const EX={txt:r=>r.segs.map(s=>`[${fmt(s.s)}] `+(s.sp?s.sp+': ':'')+s.t).join('\n'),md:r=>`# ${r.name}\n\n`+r.segs.map(s=>(s.sp?`**${s.sp}**: `:'')+s.t).join('\n\n'),
+srt:r=>r.segs.map((s,i)=>`${i+1}\n${hms(s.s,',')} --> ${hms(s.e>s.s?s.e:s.s+3,',')}\n${(s.sp?s.sp+': ':'')+s.t}\n`).join('\n'),vtt:r=>'WEBVTT\n\n'+r.segs.map(s=>`${hms(s.s,'.')} --> ${hms(s.e>s.s?s.e:s.s+3,'.')}\n${(s.sp?'<v '+s.sp+'>':'')+s.t}\n`).join('\n')};
+$('#ex').onchange=e=>{const k=e.target.value;if(k)dl((cur.name||'trascrizione').replace(/[\\/:*?"<>|]/g,'-')+'.'+k,EX[k](cur));e.target.value=''};
+$('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(cur.segs.map(s=>(s.sp?s.sp+': ':'')+s.t).join('\n'));e.target.textContent='Copiato ✓'}catch{say('Copia non riuscita.',1)}setTimeout(()=>e.target.textContent='Copia',1400)};
+// ---- chat IA: risponde con modifiche proposte (anteprima, applica, annulla)
+const SYS=`Sei l'assistente di editing di una trascrizione audio. Ricevi righe nel formato "[indice] mm:ss Parlante: testo". Rispondi SEMPRE e SOLO con JSON valido: {"reply":"messaggio per l'utente in italiano","edits":[...]}. Ogni edit è uno di: {"i":N,"t":"nuovo testo della riga"} per correggere una riga; {"i":N,"del":1} per eliminarla; {"i":N,"sp":"Nome"} per assegnare il parlante; {"rn":{"Voce 1":"Marco"}} per rinominare un parlante ovunque. Per domande, riassunti, verbali, capitoli, traduzioni, email e simili scrivi il testo completo in "reply" (testo semplice) e lascia "edits" vuoto. Per correzioni includi solo le righe che cambiano, senza inventare contenuti e mantenendo la lingua originale salvo richiesta.`;
+const ACT=[['Pulisci il testo','Togli intercalari, ripetizioni ed esitazioni, correggi punteggiatura e maiuscole senza cambiare il significato.'],['Correggi errori','Correggi errori di trascrizione, parole sbagliate e ortografia.'],['Chi parla (stima)','Assegna i parlanti (Voce 1, Voce 2…) a ogni riga in base al contesto e ai cambi di tono, e dimmi che è una stima.'],['Riassunto','Riassumi in 5-8 righe.'],['Cose da fare','Elenca azioni, decisioni e scadenze citate.'],['Verbale','Scrivi un verbale: argomenti, decisioni, azioni con responsabile e scadenza.'],['Capitoli','Proponi un titolo e dei capitoli con orario di inizio.'],['Traduci in inglese','Traduci tutta la trascrizione in inglese, riga per riga, usando le modifiche.']];
+function chips(){const c=$('#chips');c.innerHTML='';ACT.forEach(([l,p])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>ask(p);c.append(b)})}
+function parse(t){t=t.replace(/<think>[\s\S]*?<\/think>/g,'').replace(/```(?:json)?/g,'').trim();const a=t.indexOf('{'),z=t.lastIndexOf('}');try{const j=JSON.parse(t.slice(a,z+1));return{reply:String(j.reply||''),edits:(Array.isArray(j.edits)?j.edits:[]).filter(e=>e&&(e.rn&&typeof e.rn=='object'||Number.isInteger(e.i)&&e.i>=0&&e.i<cur.segs.length))}}catch{return{reply:t,edits:[]}}}
+async function llm(msgs){const m=[{role:'system',content:SYS},...msgs];let st=0;
+for(let i=0;i<3;i++){if(i)await sleep(4e3*i);
+ try{const r=await fetch(FN+'/ai',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+await tok(),apikey:ANON},body:JSON.stringify({app:'audio',messages:m,tier:'deep'})});
+  const j=await r.json().catch(()=>({}));if(r.ok&&j.text)return j.text;st=r.status;
+  if(st==401)throw Error('Sessione scaduta: torna sul sito CAV.');
+  if(st==429)throw Error('Hai raggiunto il limite di richieste IA per ora. Riprova più tardi.');
+ }catch(e){if(/Sessione|limite/.test(e.message))throw e}}
+throw Error('I servizi IA sono occupati. Riprova tra un minuto.')}
+const wins=(max=14000)=>{const w=[];let c=[],n=0;lines(cur).forEach(l=>{if(n+l.length>max&&c.length){w.push(c.join('\n'));c=[];n=0}c.push(l);n+=l.length+1});c.length&&w.push(c.join('\n'));return w};
+async function ask(text){text=(text||'').trim();if(!text||busy)return;busy=1;$('#send').disabled=true;const r=cur;r.chat.push({role:'user',text});log();const w=wins(),h=r.chat.slice(-7,-1).map(m=>({role:m.role,content:m.text.slice(0,1500)}));const note=$('#log');
+try{const out=[];for(const[k,part]of w.entries()){note.append(Object.assign(document.createElement('div'),{className:'hint',textContent:w.length>1?`Elaboro parte ${k+1}/${w.length}…`:'Sto pensando…'}));note.scrollTop=1e9;
+out.push(parse(await llm([...h,{role:'user',content:`${w.length>1?`Parte ${k+1} di ${w.length} della trascrizione (lavora solo su queste righe):`:'Trascrizione:'}\n${part}\n\nRichiesta: ${text}`}])))}
+let reply=out.map(o=>o.reply).filter(Boolean).join('\n\n'),ed=out.flatMap(o=>o.edits);
+if(w.length>1&&!ed.length&&reply)try{reply=parse(await llm([{role:'user',content:`Unisci queste risposte parziali in un'unica risposta coerente alla richiesta «${text}». Metti tutto in "reply", senza edits.\n\n${reply.slice(0,40000)}`}])).reply||reply}catch{}
+r.chat.push({role:'assistant',text:reply||(ed.length?'Ho preparato le modifiche.':'Nessuna modifica necessaria.'),ed:ed.length?ed:undefined,done:0})}catch(e){r.chat.push({role:'assistant',text:e.message,err:1})}
+busy=0;$('#send').disabled=false;save();if(cur==r)log()}
+function apply(ed){U.push(JSON.stringify(cur.segs));const dead=new Set();ed.forEach(e=>{if(e.rn)Object.entries(e.rn).forEach(([a,b])=>cur.segs.forEach(s=>{if(s.sp==a)s.sp=String(b)}));else{const s=cur.segs[e.i];if(!s)return;if(e.del)dead.add(e.i);else{if(typeof e.t=='string'&&e.t.trim())s.t=e.t.trim();if(typeof e.sp=='string')s.sp=e.sp}}});cur.segs=cur.segs.filter((_,i)=>!dead.has(i));save();segs();stat()}
+function log(){const L=$('#log');L.innerHTML='';if(!cur.chat.length)L.innerHTML='<p class="hint">Scrivi cosa vuoi cambiare nel testo, fai una domanda o scegli un\'azione rapida qui sotto. Le modifiche te le mostro prima di applicarle.</p>';
+cur.chat.forEach(m=>{const d=document.createElement('div');d.className='m'+(m.role=='user'?' u':m.err?' e':'');d.textContent=m.text;
+if(m.ed){const f=m.ed.filter(e=>!e.rn);m.ed.slice(0,10).forEach(e=>{const x=document.createElement('div');x.className='df';const o=cur.segs[e.i];x.innerHTML=e.rn?'<b></b>':'<s></s> <b></b>';if(e.rn)x.firstChild.textContent='Parlanti: '+Object.entries(e.rn).map(([a,b])=>a+' → '+b).join(', ');else{x.children[0].textContent=o?o.t.slice(0,160):'';x.children[1].textContent=e.del?'(elimina riga)':e.sp&&!e.t?'Parlante: '+e.sp:(e.t||'').slice(0,160)}d.append(x)});
+if(m.ed.length>10)d.append(Object.assign(document.createElement('div'),{className:'hint',textContent:'… e altre '+(m.ed.length-10)+' modifiche'}));
+const row=document.createElement('div');row.className='row';if(m.done)row.innerHTML='<span class="hint">✓ Applicate</span>';else{const a=document.createElement('button'),n=document.createElement('button');a.className='btn sm pri';a.textContent='Applica '+m.ed.length+' modifiche';n.className='btn sm gh';n.textContent='Scarta';a.onclick=()=>{apply(m.ed);m.done=1;save();log()};n.onclick=()=>{delete m.ed;save();log()};row.append(a,n)}d.append(row)}
+L.append(d)});L.scrollTop=1e9}
+$('#send').onclick=()=>{const t=$('#in').value;$('#in').value='';ask(t)};$('#in').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();$('#send').click()}};
+$('#undo').onclick=()=>{if(!U.length)return say('Niente da annullare.',1);cur.segs=JSON.parse(U.pop());save();segs();stat();say('Ultima modifica annullata.')};
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+route();
+</script><div class="tut-ov" id="tutOv" role="dialog" aria-modal="true" aria-label="Come si usa Cav Audio" hidden>
+  <div class="tut-bx">
+    <div class="tut-ic" id="tutIc"></div>
+    <h2 class="tut-tt" id="tutTt"></h2>
+    <p class="tut-tx" id="tutTx"></p>
+    <div class="tut-pt" id="tutPt" aria-hidden="true"></div>
+    <div class="tut-ac">
+      <button class="btn gh" id="tutSalta">Salta</button>
+      <div class="r">
+        <button class="btn gh" id="tutIndietro">Indietro</button>
+        <button class="btn" id="tutAvanti">Avanti</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='cav_tutorial_audio_v1';
+  var PASSI=[
+    {i:'🎙️',t:'Benvenuto in Cav Audio',x:'Trasforma una registrazione della lezione in testo, in pochi minuti.'},
+    {i:'⏺️',t:'Registra o carica',x:'Premi il microfono per registrare dal vivo, oppure carica un file audio dal tuo dispositivo.'},
+    {i:'📝',t:'Ottieni la trascrizione',x:'Il testo compare diviso in frasi con il tempo. Puoi correggerlo a mano direttamente nel foglio.'},
+    {i:'💾',t:'Salva e riprendi',x:'Le trascrizioni restano nella tua cronologia. Riaprile quando vuoi, anche da un altro dispositivo.'},
+    {i:'🤖',t:"Chiedi all'assistente",x:"Puoi chiedere un riassunto o domande sul testo. L'assistente può sbagliare: verifica sempre."}
+  ];
+  var ov=document.getElementById('tutOv'),n=0;
+  function mostra(){
+    var p=PASSI[n];
+    document.getElementById('tutIc').textContent=p.i;
+    document.getElementById('tutTt').textContent=p.t;
+    document.getElementById('tutTx').textContent=p.x;
+    document.getElementById('tutPt').innerHTML=PASSI.map(function(_,k){return '<i class="'+(k===n?'on':'')+'"></i>';}).join('');
+    document.getElementById('tutIndietro').hidden=(n===0);
+    document.getElementById('tutAvanti').textContent=(n===PASSI.length-1)?'Ho capito':'Avanti';
+  }
+  function vai(k){n=k;try{localStorage.setItem(KEY+'_passo',k);}catch(e){}}
+  function apri(){var k=0;try{k=+localStorage.getItem(KEY+'_passo')||0;}catch(e){}n=k>0&&k<PASSI.length?k:0;mostra();ov.hidden=false;}
+  function chiudi(){ov.hidden=true;try{localStorage.setItem(KEY,'1');}catch(e){}}
+  document.getElementById('aiuto').onclick=apri;
+  document.getElementById('tutSalta').onclick=chiudi;
+  document.getElementById('tutAvanti').onclick=function(){if(n===PASSI.length-1){vai(0);chiudi();}else{vai(n+1);mostra();}};
+  document.getElementById('tutIndietro').onclick=function(){if(n>0){vai(n-1);mostra();}};
+  ov.addEventListener('click',function(e){if(e.target===ov)chiudi();});
+  var visto=false;try{visto=!!localStorage.getItem(KEY);}catch(e){}
+  if(!visto){apri();}
+})();
+</script>
+<script>window.CAV_APP="audio";</script>
+<style>
+/* CAV – popup di valutazione (dopo 2 minuti nell'app) */
+.cv-val-ov{position:fixed;inset:0;z-index:250;display:none;place-items:center;padding:16px;background:rgba(8,4,30,.7);backdrop-filter:blur(4px)}
+.cv-val-ov.on{display:grid;animation:cav-fade .3s ease both}
+.cv-val-bx{width:min(420px,100%);background:linear-gradient(180deg,#241a80,#140a3c);border:2px solid #2ef2c0;border-radius:24px;padding:24px 20px;text-align:center;color:#fff;font-family:'Nunito',system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:cav-pop .45s cubic-bezier(.22,1,.36,1) both}
+.cv-val-bx h2{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;color:#ffd23f;font-size:1.35rem;margin:0 0 6px}
+.cv-val-bx p{margin:0 0 14px;color:#cdc4f2;font-weight:700}
+.cv-val-st{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+.cv-val-st button{background:none;border:0;font-size:2.1rem;cursor:pointer;color:#4b3f8f;transition:transform .15s,color .15s;padding:0}
+.cv-val-st button.on{color:#ffd23f;transform:scale(1.12)}
+.cv-val-st button:hover{transform:scale(1.2)}
+.cv-val-tx{width:100%;min-height:72px;border-radius:14px;border:2px solid rgba(255,255,255,.22);background:rgba(13,6,48,.85);color:#fff;padding:10px;font:700 .95rem 'Nunito',system-ui,sans-serif;resize:vertical;box-sizing:border-box}
+.cv-val-tx:focus{outline:none;border-color:#2ef2c0}
+.cv-val-az{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.cv-val-az button{border:0;border-radius:999px;padding:11px 18px;font:900 1rem 'Nunito',system-ui,sans-serif;cursor:pointer}
+.cv-val-go{background:#ffd23f;color:#140a3c;box-shadow:0 5px 0 #b08a14}
+.cv-val-no{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.cv-val-go:disabled{opacity:.5;cursor:default}
+.cv-val-ms{min-height:1.2em;margin:8px 0 0;font-weight:800;font-size:.9rem;color:#2ef2c0}
+</style>
+<div class="cv-val-ov" id="cvValOv" role="dialog" aria-modal="true" aria-labelledby="cvValTt">
+  <div class="cv-val-bx">
+    <div style="font-size:2.4rem" aria-hidden="true">⭐</div>
+    <h2 id="cvValTt">Come ti trovi con l'app?</h2>
+    <p>Un tuo parere ci aiuta a migliorarla.</p>
+    <div class="cv-val-st" role="radiogroup" aria-label="Voto da 1 a 5 stelle" id="cvValStelle">
+      <button type="button" data-s="1" aria-label="1 stella">★</button><button type="button" data-s="2" aria-label="2 stelle">★</button><button type="button" data-s="3" aria-label="3 stelle">★</button><button type="button" data-s="4" aria-label="4 stelle">★</button><button type="button" data-s="5" aria-label="5 stelle">★</button>
+    </div>
+    <textarea class="cv-val-tx" id="cvValTxt" maxlength="500" placeholder="Cosa miglioreresti? (facoltativo)"></textarea>
+    <div class="cv-val-az">
+      <button type="button" class="cv-val-no" id="cvValNo">Più tardi</button>
+      <button type="button" class="cv-val-go" id="cvValGo" disabled>Invia</button>
+    </div>
+    <p class="cv-val-ms" id="cvValMs" role="status"></p>
+  </div>
+</div>
+<script>
+/* CAV – valutazione dell'app. Usa il client Supabase già presente nella pagina: window.CAV_SB_CLIENT e il nome dell'app in window.CAV_APP. */
+(function(){
+  var APP=window.CAV_APP, TEMPO=120000, RIPROVA=30*60000, KEY='cav_val_'+APP;
+  var stelle=0, ov=document.getElementById('cvValOv');
+  function sb(){ return window.CAV_SB_CLIENT; }
+  function sospesa(){ try{ var t=Number(sessionStorage.getItem(KEY)||0); return Date.now()<t; }catch(e){ return false; } }
+  function posponi(){ try{ sessionStorage.setItem(KEY, String(Date.now()+RIPROVA)); }catch(e){} }
+  function mostra(){
+    if(!sb()||document.hidden||sospesa())return;
+    stelle=0; document.querySelectorAll('#cvValStelle button').forEach(function(b){b.classList.remove('on')});
+    document.getElementById('cvValTxt').value=''; document.getElementById('cvValGo').disabled=true;
+    document.getElementById('cvValMs').textContent=''; ov.classList.add('on');
+  }
+  document.querySelectorAll('#cvValStelle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      stelle=Number(b.dataset.s);
+      document.querySelectorAll('#cvValStelle button').forEach(function(x){x.classList.toggle('on',Number(x.dataset.s)<=stelle)});
+      document.getElementById('cvValGo').disabled=false;
+    });
+  });
+  document.getElementById('cvValNo').addEventListener('click',function(){ posponi(); ov.classList.remove('on'); });
+  document.getElementById('cvValGo').addEventListener('click',async function(){
+    var btn=this; btn.disabled=true; document.getElementById('cvValMs').textContent='Invio…';
+    var sess=(await sb().auth.getSession()).data.session; if(!sess){ document.getElementById('cvValMs').textContent='Sessione scaduta: riapri dal sito CAV.'; btn.disabled=false; return; }
+    var r=await sb().from('valutazioni_suite').upsert({ user_id: sess.user.id, app: APP, stars: stelle, comment: document.getElementById('cvValTxt').value.trim()||null, updated_at:new Date().toISOString() },{onConflict:'user_id,app'});
+    if(r.error){ document.getElementById('cvValMs').textContent='Non inviata: riprova.'; btn.disabled=false; return; }
+    document.getElementById('cvValMs').textContent='Grazie! Il tuo parere è stato inviato.';
+    try{ sessionStorage.setItem(KEY,String(Date.now()+1e12)); }catch(e){}
+    setTimeout(function(){ ov.classList.remove('on'); },1400);
+  });
+  // Conta solo il tempo in cui la scheda è visibile (non le schede lasciate in background)
+  var attivo=0, ultimo=Date.now(), sospeso=false;
+  async function verifica(){
+    if(!sb()||sospesa())return false;
+    var sess=(await sb().auth.getSession()).data.session; if(!sess)return false;
+    var r=await sb().from('valutazioni_suite').select('stars').eq('user_id',sess.user.id).eq('app',APP).maybeSingle();
+    if(!r.error&&!r.data){ mostra(); return true; }
+    try{ sessionStorage.setItem(KEY,String(Date.now()+1e12)); }catch(e){}
+    return false;
+  }
+  document.addEventListener('visibilitychange',function(){ ultimo=Date.now(); });
+  var timer=setInterval(function(){
+    var now=Date.now(); if(!document.hidden) attivo+=now-ultimo; ultimo=now;
+    if(attivo>=TEMPO && !sospeso){
+      sospeso=true;
+      verifica().then(function(mostrato){ if(!mostrato){ attivo=0; } sospeso=false; if(sessionStorage.getItem(KEY)&&Number(sessionStorage.getItem(KEY))>Date.now()+1e11) clearInterval(timer); });
+    }
+  },1000);
+})();
+</script>
+</body></html>

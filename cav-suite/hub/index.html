@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140a3c">
+<meta name="description" content="CAV – la suite del Liceo Classico Cavour: studio di greco e latino, trascrizioni, materiali di classe e ripetizioni.">
+<title>CAV – Liceo Classico Cavour</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><text y='9' font-size='9'>🏛</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cinzel:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="cav-theme.css">
+<style>
+/* ---------- Struttura ---------- */
+body{margin:0;min-height:100vh}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(13,6,48,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1)}
+.marchio{font-family:var(--cav-display);font-size:1.5rem;color:var(--cav-yellow);text-decoration:none;letter-spacing:1px}
+.marchio small{display:block;font:800 .7rem var(--cav-body);color:var(--cav-muted);letter-spacing:.4px}
+.azioni-top{display:flex;gap:8px;align-items:center}
+.vista{display:none;padding:34px 0 60px}
+.vista.on{display:block;animation:cav-rise .55s var(--cav-ease) both}
+
+/* ---------- Anteprima ---------- */
+.hero{text-align:center;padding:54px 0 30px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0 0 12px}
+.hero p.lead{font:700 1.15rem/1.6 var(--cav-body);color:#e9e4ff;max-width:640px;margin:0 auto 26px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .cta .cav-btn{min-width:180px}
+.badge{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:999px;background:rgba(46,242,192,.15);color:var(--cav-mint);font:900 .85rem var(--cav-body);border:1px solid rgba(46,242,192,.45)}
+.passi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 10px}
+.passo{text-align:center;padding:20px 16px}
+.passo b{display:block;font-size:2rem;margin-bottom:4px}
+.passo h3{font-size:1rem;margin:6px 0;color:var(--cav-yellow)}
+.passo p{margin:0;color:var(--cav-muted);font-size:.92rem}
+h2.sez{font-size:clamp(1.6rem,4vw,2.2rem);text-align:center;margin:44px 0 6px}
+p.sottotitolo{text-align:center;color:var(--cav-muted);margin:0 0 22px}
+.griglia-app{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card-app{position:relative;overflow:hidden;text-align:left;padding:22px}
+.card-app::before{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:var(--c,#6d3df0);opacity:.22;filter:blur(30px);pointer-events:none}
+.card-app .ico{font-size:2.4rem;display:inline-block;animation:cav-float 5s ease-in-out infinite}
+.card-app h3{font-size:1.4rem;margin:8px 0 4px;color:var(--c,var(--cav-yellow))}
+.card-app .motto{font-weight:800;color:#fff;margin:0 0 8px}
+.card-app p{color:var(--cav-muted);margin:0 0 10px;font-size:.96rem}
+.card-app ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+.card-app li{font-weight:700;font-size:.9rem;color:#fff}
+.card-app li::before{content:"✦ ";color:var(--c,var(--cav-mint))}
+.card-app .cav-btn{width:100%}
+.nota-legale{text-align:center;color:var(--cav-muted);font-size:.88rem;margin-top:26px}
+
+/* ---------- Accesso e registrazione ---------- */
+.auth{max-width:460px;margin:0 auto}
+.auth h2{font-size:1.7rem;margin:0 0 4px;text-align:center}
+.auth .sub{text-align:center;color:var(--cav-muted);margin:0 0 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.25);padding:5px;border-radius:999px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;color:var(--cav-muted);font:900 1rem var(--cav-body);padding:10px;border-radius:999px;cursor:pointer;transition:all .25s var(--cav-ease)}
+.tabs button[aria-selected=true]{background:var(--cav-yellow);color:var(--cav-ink);box-shadow:0 4px 0 #b08a14}
+.campo{margin-bottom:12px;position:relative}
+.campo label{display:block;margin-bottom:5px}
+.campo .wrapp{position:relative}
+.campo input{padding-right:48px}
+.occhio{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;padding:8px;cursor:pointer;font-size:1.15rem;border-radius:10px;box-shadow:none;color:var(--cav-muted)}
+.occhio:hover{transform:translateY(-50%);color:#fff;background:rgba(255,255,255,.08)}
+.aiuto{font-size:.82rem;color:var(--cav-muted);margin-top:4px;min-height:1.1em}
+.aiuto.ok{color:var(--cav-mint)}
+.aiuto.no{color:#ff9bb8}
+.avviso-mail{display:flex;gap:10px;align-items:flex-start;background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.45);border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:.92rem;color:#fff8d6}
+.avviso-mail b{color:var(--cav-yellow)}
+.consenso{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--cav-muted);margin:10px 0 16px}
+.consenso input{width:22px;height:22px;min-height:22px;flex:0 0 22px;margin-top:1px}
+.cambia{text-align:center;margin:14px 0 0;color:var(--cav-muted);font-size:.95rem}
+.cambia .link-piccolo{display:inline;min-height:44px;padding:10px 6px;font-weight:900}
+.consenso a{color:var(--cav-yellow)}
+.bottone-pieno{width:100%;padding:14px}
+.link-piccolo{background:none;border:0;color:var(--cav-yellow);font-weight:800;cursor:pointer;padding:6px;margin:8px auto 0;display:block;text-decoration:underline;box-shadow:none}
+.link-piccolo:hover{transform:none;color:#fff2b0}
+.messaggio{min-height:1.4em;margin:10px 0 0;font-weight:800;text-align:center}
+.messaggio.err{color:#ff9bb8}
+.messaggio.ok{color:var(--cav-mint)}
+.grande-ok{text-align:center;padding:10px 0}
+.grande-ok .ico{font-size:4rem;display:inline-block;animation:cav-pop .6s var(--cav-ease) both}
+
+/* ---------- Popup classe e sezione ---------- */
+.modale{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:16px;background:rgba(8,4,30,.75);backdrop-filter:blur(5px)}
+.modale.on{display:grid;animation:cav-fade .3s ease both}
+.modale .box{width:min(520px,100%);max-height:92vh;overflow:auto;animation:cav-pop .5s var(--cav-ease) both;text-align:center}
+.modale h2{font-size:1.5rem;margin:0 0 6px}
+.modale p.sub{color:var(--cav-muted);margin:0 0 16px}
+.gruppo-scelta{margin:14px 0 6px;text-align:left;font-weight:900;color:var(--cav-yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;border-radius:16px;border:2px solid rgba(255,255,255,.22);background:rgba(13,6,48,.7);color:#fff;font:900 1.2rem var(--cav-body);cursor:pointer;margin:0;transition:transform .18s var(--cav-ease),border-color .2s,background .2s}
+.chips label:hover{transform:translateY(-3px);border-color:var(--cav-mint)}
+.chips input:checked + label{background:var(--cav-yellow);color:var(--cav-ink);border-color:var(--cav-yellow);box-shadow:0 0 18px rgba(255,210,63,.45);animation:cav-pop .35s var(--cav-ease)}
+.chips input:focus-visible + label{outline:3px solid var(--cav-mint);outline-offset:2px}
+
+/* ---------- Transizione verso l'app ---------- */
+.passaggio{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:radial-gradient(circle at 50% 40%,#3a14a8,#140a3c 70%);text-align:center}
+.passaggio.on{display:grid;animation:cav-fade .25s ease both}
+.passaggio .ico{font-size:4.5rem;animation:cav-float 1.4s ease-in-out infinite}
+.passaggio h2{font-size:1.6rem;color:var(--cav-yellow);margin:12px 0 4px}
+.passaggio p{color:var(--cav-muted);margin:0}
+.barra{width:220px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:18px auto 0}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cav-mint),var(--cav-yellow));transition:width 1.4s var(--cav-ease)}
+.passaggio.on .barra i{width:100%}
+
+footer.piede{text-align:center;padding:26px 16px 30px;color:var(--cav-muted);font-size:.9rem;position:relative;z-index:1}
+footer.piede a{color:var(--cav-yellow);margin:0 4px}
+.nascosto{display:none!important}
+
+@media (max-width:760px){
+  .passi{grid-template-columns:1fr}
+  .griglia-app{grid-template-columns:1fr}
+  .hero{padding:34px 0 18px}
+  .top{padding:12px 14px}
+  .marchio{font-size:1.2rem}
+  .vista{padding-top:22px}
+  .chips label{min-width:46px;height:46px;font-size:1.05rem}
+  input,select{font-size:16px}
+}
+
+/* ---------- Dashboard ---------- */
+.dash-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:6px 0 18px}
+.dash-head h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
+.dash-head p{margin:4px 0 0;color:var(--cav-muted);font-weight:700}
+.dash-tabs{display:flex;gap:6px;flex-wrap:wrap;background:rgba(0,0,0,.25);padding:5px;border-radius:999px;margin-bottom:20px;width:max-content;max-width:100%;overflow-x:auto}
+.dash-tabs button{border:0;background:transparent;color:var(--cav-muted);font:900 .95rem var(--cav-body);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .25s var(--cav-ease)}
+.dash-tabs button[aria-selected=true]{background:var(--cav-yellow);color:var(--cav-ink);box-shadow:0 4px 0 #b08a14}
+.pannello-d{animation:cav-rise .45s var(--cav-ease) both}
+.riga{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.riga{grid-template-columns:1fr}}
+.campo-d label{display:block;margin-bottom:5px}
+.card-voti{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.stelle-piccole{color:var(--cav-yellow);letter-spacing:2px}
+.tabella-d{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabella-d th,.tabella-d td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:middle}
+.tabella-d th{color:var(--cav-muted);font-weight:900}
+.tabella-d td button{padding:7px 12px;font-size:.85rem}
+.pillola{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:900;background:rgba(255,255,255,.1)}
+.pillola.admin{background:var(--cav-pink)}
+.pillola.sosp{background:#555}
+.vuoto-d{text-align:center;padding:30px 16px;color:var(--cav-muted)}
+.zona-pericolo{border-color:rgba(255,61,139,.55)!important}
+
+
+/* ===== Sfondo: strati fissi, il contenuto scorre sopra ===== */
+body{background:#0d0630!important}
+.fondo{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#241a80 0%,#140a3c 45%,#0a0420 100%)}
+.fondo i{position:absolute;border-radius:50%;filter:blur(110px);will-change:transform;animation:fondo-deriva 26s ease-in-out infinite alternate}
+.fondo i:nth-child(1){width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,#6d3df0 0%,rgba(109,61,240,0) 70%);opacity:.75}
+.fondo i:nth-child(2){width:50vmax;height:50vmax;right:-16vmax;top:18vh;background:radial-gradient(circle,#ff3d8b 0%,rgba(255,61,139,0) 70%);opacity:.38;animation-duration:32s;animation-delay:-8s}
+.fondo i:nth-child(3){width:44vmax;height:44vmax;left:22vw;bottom:-26vmax;background:radial-gradient(circle,#2ef2c0 0%,rgba(46,242,192,0) 70%);opacity:.22;animation-duration:38s;animation-delay:-14s}
+.fondo::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(5,2,20,.75) 100%)}
+.fondo::after{content:"";position:absolute;inset:-50%;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes fondo-deriva{to{transform:translate3d(5vw,6vh,0) scale(1.08)}}
+
+/* Blocchi di testo come vetro sopra lo sfondo */
+.hero{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13);border-radius:34px;padding:46px 30px 40px;backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);box-shadow:0 30px 80px rgba(5,2,25,.45),inset 0 1px 0 rgba(255,255,255,.12);margin-top:18px}
+.passo,.card-app{background:linear-gradient(180deg,rgba(40,24,130,.72),rgba(20,10,60,.7))!important;border:1px solid rgba(255,255,255,.12)!important}
+@media (prefers-reduced-motion: reduce){.fondo i{animation:none}}
+@media (max-width:760px){.hero{padding:30px 18px 28px;border-radius:26px}}
+
+/* ===== Tipografia ===== */
+body{font-size:17px;line-height:1.65;font-weight:600;letter-spacing:.005em;text-rendering:optimizeLegibility}
+h1,h2,h3,.cav-display{letter-spacing:.01em;text-wrap:balance}
+h1{text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.badge,.eyebrow{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.hero p.lead{font-size:1.2rem;font-weight:500;text-wrap:balance}
+.card-app h3{letter-spacing:.02em}
+.card-app li{font-weight:600;font-size:.95rem}
+.passo h3{font-family:'Cinzel',Georgia,serif;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+/* ===== Entrata del titolo: parola per parola ===== */
+.hero h1 .parola{display:inline-block;opacity:0;transform:translateY(.4em) rotateX(-40deg);transform-origin:50% 100%;animation:parola-entra .9s var(--cav-ease) forwards;animation-delay:calc(var(--i) * 90ms + 150ms)}
+@keyframes parola-entra{to{opacity:1;transform:none}}
+/* Titolo: le parole sono inline-block animate, quindi il gradiente va sulle parole stesse (sul h1 il testo restava trasparente e si vedeva solo l'ombra) */
+.hero h1.cav-title-shine{background:none;animation:none;color:inherit;text-shadow:none}
+.hero h1 .parola{background:linear-gradient(90deg,var(--cav-yellow),#fff7c2,var(--cav-yellow),var(--cav-mint));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35));animation:parola-entra .9s var(--cav-ease) forwards,cav-shine 6s linear infinite;animation-delay:calc(var(--i) * 90ms + 150ms),0s}
+/* ===== Elementi che compaiono allo scroll ===== */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--cav-ease),transform .8s var(--cav-ease)}
+[data-reveal].in{opacity:1;transform:none}
+[data-stagger] > *{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .7s var(--cav-ease),transform .7s var(--cav-ease);transition-delay:calc(var(--d,0) * 120ms)}
+[data-stagger].in > *{opacity:1;transform:none}
+/* ===== Schede: inclinazione seguendo il mouse e bordo che respira ===== */
+.card-app,.passo{transform-style:preserve-3d;will-change:transform}
+.card-app{position:relative;transition:transform .45s var(--cav-ease),box-shadow .45s var(--cav-ease)}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.card-app::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--c,#ffd23f) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;animation:anello 6s linear infinite paused}
+.card-app:hover::after{opacity:1;animation-play-state:running}
+@keyframes anello{to{--ang:360deg}}
+.card-app .ico{display:inline-block;transition:transform .5s var(--cav-ease)}
+.card-app:hover .ico{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+/* ===== Pulsanti: onda al clic ===== */
+.cav-btn{transition:transform .25s var(--cav-ease),box-shadow .25s var(--cav-ease),filter .25s}
+.cav-btn .onda{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:onda .65s ease-out forwards;pointer-events:none}
+@keyframes onda{to{transform:scale(3.2);opacity:0}}
+/* ===== Barra di avanzamento ===== */
+.progresso{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:transparent;pointer-events:none}
+.progresso i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cav-mint),var(--cav-yellow),var(--cav-pink));box-shadow:0 0 14px rgba(46,242,192,.6)}
+/* ===== Vista: passaggio morbido ===== */
+.vista.on{animation:vista-entra .6s var(--cav-ease) both}
+@keyframes vista-entra{from{opacity:0;transform:translateY(14px) scale(.992);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion: reduce){
+  .hero h1 .parola,[data-reveal],[data-stagger] > *,.vista.on,.card-app::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+  .progresso{display:none}
+}
+
+/* ===== Prestazioni: niente effetti costosi sugli strati animati ===== */
+.fondo i{filter:none!important;will-change:transform}
+.fondo i:nth-child(3){display:none}
+.fondo::after{display:none!important}
+.hero{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.card-app,.passo{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card-app::after{display:none!important;animation:none!important}
+.card-app:hover{box-shadow:0 18px 40px rgba(5,2,25,.5),0 0 24px rgba(46,242,192,.25)}
+.card-app,.passo{transition:transform .35s ease,box-shadow .35s ease!important}
+.hero h1 .parola{will-change:transform,opacity}
+</style>
+<style>
+footer .mail{display:block;margin-top:6px}
+.modale .box{overflow-x:hidden;box-sizing:border-box;max-width:100%}
+@media (max-width:560px){
+  #pannello .riga[style]{grid-template-columns:1fr 1fr!important}
+  #pannello .riga[style] .campo-d:first-child{grid-column:1/-1}
+  .tabella-d thead{display:none}
+  .tabella-d,.tabella-d tbody,.tabella-d tr,.tabella-d td{display:block;width:100%;box-sizing:border-box}
+  .tabella-d tr{padding:10px 0;border-bottom:1px solid #ffffff22;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .tabella-d td{width:auto;border:0;padding:2px 4px}
+  .tabella-d td:first-child{width:100%;overflow-wrap:anywhere}
+}
+</style>
+<style>
+/* ===== Accesso: pulsanti in caricamento, errori, forza password, maiuscole ===== */
+.cav-btn.carica{pointer-events:none;color:transparent!important;position:relative}
+.cav-btn.carica::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid rgba(20,10,60,.25);border-top-color:#140a3c;animation:giro .7s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.scuoti{animation:scuoti .45s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes scuoti{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.forza{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+.forza i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s var(--cav-ease),background .35s}
+.caps{font-size:.82rem;font-weight:800;color:var(--cav-yellow);margin-top:4px}
+.auth{position:relative}
+.auth::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--cav-mint),transparent 40%,transparent 60%,var(--cav-pink));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+.orbita{display:flex;justify-content:center;gap:10px;margin:0 0 14px}
+.orbita span{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;font-size:1.35rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);animation:cav-float 4s ease-in-out infinite}
+.orbita span:nth-child(2){animation-delay:.4s}.orbita span:nth-child(3){animation-delay:.8s}.orbita span:nth-child(4){animation-delay:1.2s}
+/* ===== Passaggio verso l'app: colore dell'app, passi, riprova ===== */
+.passaggio{background:radial-gradient(circle at 50% 38%,color-mix(in oklab,var(--c,#6d3df0) 55%,#3a14a8),#140a3c 68%)}
+.passaggio .alone{width:132px;height:132px;margin:0 auto;border-radius:36px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:2px solid color-mix(in oklab,var(--c,#6d3df0) 70%,#fff);box-shadow:0 0 0 0 var(--c,#6d3df0);animation:alone 1.6s ease-out infinite}
+@keyframes alone{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--c,#6d3df0) 60%,transparent)}100%{box-shadow:0 0 0 34px transparent}}
+.passaggio h2{color:var(--c,var(--cav-yellow))}
+.pass-passi{list-style:none;padding:0;margin:20px auto 0;display:grid;gap:8px;text-align:left;width:min(300px,86vw)}
+.pass-passi li{display:flex;align-items:center;gap:10px;font-weight:800;color:rgba(255,255,255,.45);transition:color .3s}
+.pass-passi li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid currentColor}
+.pass-passi li.attivo{color:#fff}
+.pass-passi li.attivo::before{border-color:var(--c,var(--cav-mint));border-top-color:transparent;animation:giro .8s linear infinite}
+.pass-passi li.fatto{color:var(--cav-mint)}
+.pass-passi li.fatto::before{content:"✓";display:grid;place-items:center;font-size:.75rem;background:var(--cav-mint);border-color:var(--cav-mint);color:#140a3c}
+.pass-passi li.errore{color:#ff9bb8}
+.pass-passi li.errore::before{content:"!";display:grid;place-items:center;font-size:.75rem;background:#ff7ab0;border-color:#ff7ab0;color:#140a3c}
+.pass-azioni{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.passaggio .barra i{background:linear-gradient(90deg,var(--cav-mint),var(--c,var(--cav-yellow)))}
+/* ===== Dashboard: riprendi l'ultima app ===== */
+.riprendi{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:0 0 18px;border:2px solid var(--c,var(--cav-mint));background:linear-gradient(90deg,color-mix(in oklab,var(--c,#2ef2c0) 18%,transparent),transparent)}
+.riprendi .ico{font-size:2rem}
+.riprendi div{flex:1;min-width:0}
+.riprendi small{display:block;color:var(--cav-muted);font-weight:800}
+.riprendi b{font-size:1.1rem}
+.card-app .ultima{position:absolute;top:14px;right:14px;padding:3px 10px;border-radius:99px;font:900 .72rem var(--cav-body);background:var(--c);color:#140a3c}
+@media (max-width:560px){.riprendi{flex-wrap:wrap}.riprendi .cav-btn{width:100%}}
+@media (prefers-reduced-motion: reduce){.passaggio .alone,.orbita span,.pass-passi li.attivo::before{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="progresso" aria-hidden="true"><i></i></div>
+<div class="fondo" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <a class="marchio" href="#" data-vai="anteprima">CAV<small>Liceo Classico Cavour</small></a>
+  <div class="azioni-top" id="azioniTop">
+    <button class="cav-btn cav-btn--ghost" data-vai="accesso" type="button">Accedi</button>
+    <button class="cav-btn cav-btn--shine" data-vai="registrazione" type="button">Registrati</button>
+  </div>
+  <div class="azioni-top nascosto" id="azioniUtente">
+    <span id="saluto" style="font-weight:800;color:var(--cav-muted)"></span>
+    <button class="cav-btn cav-btn--ghost" id="esci" type="button">Esci</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ANTEPRIMA (prima del login) -->
+  <section class="vista on" id="v-anteprima" aria-label="Anteprima">
+    <div class="hero">
+      <span class="badge cav-pulse">Per studenti del Cavour</span>
+      <h1 class="cav-title-shine"><span class="parola" style="--i:0">Studiare</span> <span class="parola" style="--i:1">insieme,</span> <span class="parola" style="--i:2">ogni</span> <span class="parola" style="--i:3">giorno</span></h1>
+      <p class="lead">Quattro strumenti per lo studio del liceo classico, in un unico account: traduzione e grammatica, trascrizione delle lezioni, materiali condivisi con la tua classe e ripetizioni tra studenti.</p>
+      <div class="cta">
+        <button class="cav-btn cav-btn--shine" data-vai="registrazione" type="button">Crea il tuo account</button>
+        <button class="cav-btn cav-btn--ghost" data-vai="accesso" type="button">Ho già un account</button>
+      </div>
+    </div>
+
+    <div class="passi" data-stagger>
+      <div class="cav-card passo cav-enter"><b>1</b><h3>Crea l'account</h3><p>Con la tua mail istituzionale @lcavour.it.</p></div>
+      <div class="cav-card passo cav-enter cav-enter-2"><b>2</b><h3>Scegli classe e sezione</h3><p>Ti chiediamo classe e sezione una sola volta, per mostrarti i materiali giusti.</p></div>
+      <div class="cav-card passo cav-enter cav-enter-3"><b>3</b><h3>Apri l'app che ti serve</h3><p>Da qui entri direttamente in ogni strumento, senza un altro login.</p></div>
+    </div>
+
+    <h2 class="sez" data-reveal>Le quattro app</h2>
+    <p class="sottotitolo" data-reveal>Ognuna fa una cosa, e insieme completano lo studio.</p>
+    <div class="griglia-app" data-stagger>
+      <article class="cav-card cav-card--hover card-app cav-enter" style="--c:#ffd23f">
+        <span class="ico">🏛️</span><h3>Cav Arena</h3>
+        <p class="motto">Allenati con le verifiche di latino e greco.</p>
+        <ul><li>Questionari su grammatica e lessico</li><li>Statistiche dei tuoi progressi</li><li>Modalità a tempo</li></ul>
+        <button class="cav-btn" data-vai="accesso" type="button">Accedi per aprirla</button>
+      </article>
+      <article class="cav-card cav-card--hover card-app cav-enter cav-enter-2" style="--c:#ff3d8b">
+        <span class="ico">🎙️</span><h3>Cav Audio</h3>
+        <p class="motto">Dalla lezione al testo, in pochi minuti.</p>
+        <ul><li>Trascrizione di registrazioni e file audio</li><li>Testo diviso in frasi con il tempo</li><li>Assistente per riassunti e domande</li></ul>
+        <button class="cav-btn" data-vai="accesso" type="button">Accedi per aprirla</button>
+      </article>
+      <article class="cav-card cav-card--hover card-app cav-enter cav-enter-3" style="--c:#2ef2c0">
+        <span class="ico">📚</span><h3>Cav Classics</h3>
+        <p class="motto">Studio approfondito di greco e latino.</p>
+        <ul><li>Percorsi di grammatica e testi</li><li>Ripetizioni con studenti tutor</li><li>Gruppi di studio con la tua classe</li></ul>
+        <button class="cav-btn" data-vai="accesso" type="button">Accedi per aprirla</button>
+      </article>
+      <article class="cav-card cav-card--hover card-app cav-enter cav-enter-4" style="--c:#a98bff">
+        <span class="ico">🗂️</span><h3>Cav Materials</h3>
+        <p class="motto">Appunti e materiali condivisi tra compagni.</p>
+        <ul><li>Materiali per classe o per tutto l'istituto</li><li>Ricerca per materia e tipo di file</li><li>Riassunti e quiz dall'assistente</li></ul>
+        <button class="cav-btn" data-vai="accesso" type="button">Accedi per aprirla</button>
+      </article>
+    </div>
+    <p class="nota-legale" data-reveal>Progetto creato per la comunità del Liceo Classico Cavour. Ad oggi non è un servizio ufficiale della scuola.</p>
+  </section>
+
+  <!-- ACCESSO -->
+  <section class="vista" id="v-accesso" aria-label="Accesso">
+    <div class="cav-card auth cav-enter">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="login" type="button">Accedi</button>
+        <button role="tab" aria-selected="false" data-tab="reg" type="button">Registrati</button>
+      </div>
+
+      <form id="formLogin" novalidate>
+        <div class="orbita" aria-hidden="true"><span>🏛️</span><span>🎙️</span><span>📚</span><span>🗂️</span></div>
+        <h2>Bentornato</h2>
+        <p class="sub">Usa la mail istituzionale della scuola.</p>
+        <div class="campo"><label for="lMail">Mail istituzionale</label>
+          <input id="lMail" type="email" inputmode="email" autocomplete="username" placeholder="nome.cognome@lcavour.it" required></div>
+        <div class="campo"><label for="lPass">Password</label>
+          <div class="wrapp"><input id="lPass" type="password" autocomplete="current-password" required>
+          <button class="occhio" type="button" data-occhio="lPass" aria-label="Mostra o nascondi la password">👁</button></div>
+          <div class="caps nascosto" data-caps="lPass">⇪ Maiuscole attive</div></div>
+        <button class="cav-btn cav-btn--shine bottone-pieno" type="submit" id="bLogin">Entra</button>
+        <button class="link-piccolo" type="button" id="dimenticata">Ho dimenticato la password</button>
+        <button class="link-piccolo nascosto" type="button" id="rinviaLogin">Invia di nuovo la mail di conferma</button>
+        <p class="messaggio" id="mLogin" role="status"></p>
+        <p class="cambia">Non hai ancora un account? <button class="link-piccolo" type="button" data-cambia="reg">Registrati</button></p>
+      </form>
+
+      <form id="formReg" class="nascosto" novalidate>
+        <h2>Crea il tuo account</h2>
+        <p class="sub">Ci vogliono meno di due minuti.</p>
+        <div class="avviso-mail">
+          <span aria-hidden="true">✉️</span>
+          <div><b>Ti invieremo una mail di conferma.</b> Quando premi “Crea account” riceverai un messaggio: aprilo e clicca il link. Se non lo trovi, controlla anche la cartella spam.</div>
+        </div>
+        <div class="campo"><label for="rNome">Nome</label>
+          <input id="rNome" autocomplete="given-name" maxlength="80" required></div>
+        <div class="campo"><label for="rCognome">Cognome</label>
+          <input id="rCognome" autocomplete="family-name" maxlength="80" required></div>
+        <div class="campo"><label for="rMail">Mail istituzionale</label>
+          <input id="rMail" type="email" inputmode="email" autocomplete="username" placeholder="nome.cognome@lcavour.it" required>
+          <div class="aiuto" id="aMail"></div></div>
+        <div class="campo"><label for="rPass">Password (almeno 12 caratteri)</label>
+          <div class="wrapp"><input id="rPass" type="password" autocomplete="new-password" minlength="12" required>
+          <button class="occhio" type="button" data-occhio="rPass" aria-label="Mostra o nascondi la password">👁</button></div>
+          <div class="forza" aria-hidden="true"><i id="forzaBar"></i></div>
+          <div class="caps nascosto" data-caps="rPass">⇪ Maiuscole attive</div>
+          <div class="aiuto" id="aPass"></div></div>
+        <div class="campo"><label for="rPass2">Conferma password</label>
+          <div class="wrapp"><input id="rPass2" type="password" autocomplete="new-password" required>
+          <button class="occhio" type="button" data-occhio="rPass2" aria-label="Mostra o nascondi la password">👁</button></div>
+          <div class="aiuto" id="aPass2"></div></div>
+        <label class="consenso"><input type="checkbox" id="rOk" required>
+          <span>Ho compiuto 14 anni e accetto i <a href="termini.html" target="_blank" rel="noopener">termini</a> e l'<a href="informativa.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+        <button class="cav-btn cav-btn--shine bottone-pieno" type="submit" id="bReg">Crea account e invia la mail</button>
+        <p class="messaggio" id="mReg" role="status"></p>
+        <p class="cambia">Hai già un account? <button class="link-piccolo" type="button" data-cambia="login">Accedi</button></p>
+      </form>
+
+      <div class="grande-ok nascosto" id="ok-mail">
+        <div class="ico">📬</div>
+        <h2>Controlla la tua mail</h2>
+        <p class="sub" style="margin-bottom:10px">Abbiamo inviato il link di conferma a <b id="mailInviata"></b>.<br>Se non lo vedi tra qualche minuto, controlla lo spam. Se avevi già un account con questa mail non riceverai nulla di nuovo: accedi, oppure usa «Ho dimenticato la password».</p>
+        <button class="cav-btn bottone-pieno" type="button" data-vai="accesso">Ho confermato: accedi</button>
+        <button class="link-piccolo" type="button" id="rinvia">Non è arrivata? Invia di nuovo</button>
+        <p class="messaggio" id="mConferma" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD (dopo il login) -->
+  <section class="vista" id="v-app" aria-label="La tua area"><div id="dash"></div></section>
+</main>
+
+<!-- Popup: classe e sezione (obbligatori, dopo la registrazione) -->
+<div class="modale" id="modClasse" role="dialog" aria-modal="true" aria-labelledby="titoloClasse">
+  <div class="cav-card box">
+    <span style="font-size:2.6rem" aria-hidden="true">🎓</span>
+    <h2 id="titoloClasse">Qual è la tua classe e sezione?</h2>
+    <p class="sub">Ci serve una sola volta: ti mostriamo i materiali e le persone della tua classe.</p>
+    <div class="gruppo-scelta">Classe</div>
+    <div class="chips" role="radiogroup" aria-label="Classe">
+      <input type="radio" name="anno" id="an1" value="1"><label for="an1">1</label>
+      <input type="radio" name="anno" id="an2" value="2"><label for="an2">2</label>
+      <input type="radio" name="anno" id="an3" value="3"><label for="an3">3</label>
+      <input type="radio" name="anno" id="an4" value="4"><label for="an4">4</label>
+      <input type="radio" name="anno" id="an5" value="5"><label for="an5">5</label>
+    </div>
+    <div class="gruppo-scelta">Sezione</div>
+    <div class="chips" role="radiogroup" aria-label="Sezione">
+      <input type="radio" name="sez" id="sA" value="A"><label for="sA">A</label>
+      <input type="radio" name="sez" id="sB" value="B"><label for="sB">B</label>
+      <input type="radio" name="sez" id="sC" value="C"><label for="sC">C</label>
+      <input type="radio" name="sez" id="sD" value="D"><label for="sD">D</label>
+      <input type="radio" name="sez" id="sE" value="E"><label for="sE">E</label>
+      <input type="radio" name="sez" id="sF" value="F"><label for="sF">F</label>
+      <input type="radio" name="sez" id="sG" value="G"><label for="sG">G</label>
+      <input type="radio" name="sez" id="sH" value="H"><label for="sH">H</label>
+    </div>
+    <button class="cav-btn cav-btn--shine bottone-pieno" id="salvaClasse" type="button" style="margin-top:18px" disabled>Continua</button>
+    <p class="messaggio" id="mClasse" role="status"></p>
+  </div>
+</div>
+
+<!-- Transizione verso l'app -->
+<div class="passaggio" id="passaggio" aria-live="polite">
+  <div>
+    <div class="alone"><div class="ico" id="passIco">🏛️</div></div>
+    <h2 id="passTitolo">Apro l'app…</h2>
+    <p id="passTesto">Un attimo.</p>
+    <ol class="pass-passi" id="passPassi">
+      <li data-p="0">Controllo il tuo accesso</li>
+      <li data-p="1">Creo un passaggio sicuro</li>
+      <li data-p="2" id="passUltimo">Apro l'app</li>
+    </ol>
+    <div class="barra"><i></i></div>
+    <div class="pass-azioni nascosto" id="passAzioni">
+      <button class="cav-btn" type="button" id="passRiprova">Riprova</button>
+      <button class="cav-btn cav-btn--ghost" type="button" id="passChiudi">Torna all'Hub</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nuova password (dopo il link di recupero) -->
+<div class="modale" id="modPass" role="dialog" aria-modal="true" aria-labelledby="titoloPass">
+  <form class="cav-card box" id="formNuova" novalidate>
+    <span style="font-size:2.6rem" aria-hidden="true">🔑</span>
+    <h2 id="titoloPass">Scegli una nuova password</h2>
+    <p class="sub">Almeno 12 caratteri. Dopo il salvataggio resti connesso.</p>
+    <div class="campo" style="text-align:left"><label for="nPass">Nuova password</label>
+      <div class="wrapp"><input id="nPass" type="password" autocomplete="new-password" minlength="12" required>
+      <button class="occhio" type="button" data-occhio="nPass" aria-label="Mostra o nascondi la password">👁</button></div>
+      <div class="forza" aria-hidden="true"><i id="forzaNuova"></i></div></div>
+    <button class="cav-btn cav-btn--shine bottone-pieno" type="submit" id="bNuova">Salva la password</button>
+    <p class="messaggio" id="mNuova" role="status"></p>
+  </form>
+</div>
+
+<footer class="piede">
+  <a href="informativa.html">Privacy</a> · <a href="termini.html">Termini e regole</a> · <a href="cookie.html">Cookie</a> · <a href="guida.html">Guida</a> · <a href="contatti.html">Contatti</a><span class="mail">Scrivici: <a href="mailto:cav-study@proton.me">cav-study@proton.me</a> · <a href="mailto:cav-apps@tutamail.com">cav-apps@tutamail.com</a></span>
+</footer>
+
+<script>function avvisoLibreria(nome){var p=document.getElementById('mLogin');if(p){p.textContent='Non riesco a caricare '+nome+'. Controlla la connessione e ricarica la pagina.';p.className='messaggio err';}}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=" crossorigin="anonymous" onerror="avvisoLibreria('Supabase')"></script>
+<script src="hub.js"></script>
+</body>
+</html>

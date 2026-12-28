@@ -1,0 +1,31 @@
+{
+ "name": "cav-classics",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dev": "netlify dev",
+  "build": "tsc --noEmit && vite build",
+  "preview": "vite preview",
+  "test:meter": "node --experimental-strip-types scripts/test-meter.mts",
+  "test": "node --experimental-strip-types scripts/test-meter.mts && node --experimental-strip-types scripts/test-router.mts && node --experimental-strip-types scripts/test-admin.mts && node --experimental-strip-types scripts/test-keys.mts",
+  "test:ai": "node --experimental-strip-types scripts/test-ai.mts"
+ },
+ "dependencies": {
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1",
+  "tesseract.js": "^5.1.1",
+  "pdfjs-dist": "^4.6.82",
+  "@supabase/supabase-js": "^2.45.0",
+  "@fontsource-variable/manrope": "^5.0.0",
+  "@fontsource-variable/eb-garamond": "^5.0.0"
+ },
+ "devDependencies": {
+  "@tailwindcss/vite": "^4.0.0",
+  "@types/react": "^18.3.3",
+  "@types/react-dom": "^18.3.0",
+  "@vitejs/plugin-react": "^4.7.0",
+  "tailwindcss": "^4.0.0",
+  "typescript": "^5.5.4",
+  "vite": "^7.3.0"
+ }
+}

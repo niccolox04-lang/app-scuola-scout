@@ -1,0 +1,29 @@
+# PREDISPOSTO, NON USATO: nessun deploy è stato effettuato né autorizzato.
+# Convenzione CAV Suite: build con "npm run build", pubblicazione di dist/. Il blocco d'accesso (edge function "gate")
+# delle altre app va aggiunto solo nella fase di integrazione, insieme a Supabase.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Solo variabili pubbliche per natura (VITE_*). Nessun segreto nel frontend.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Con Supabase collegato, connect-src dovrà includere SOLO l'URL del progetto (e img-src l'host di Storage): oggi non è consentito nulla di esterno.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"

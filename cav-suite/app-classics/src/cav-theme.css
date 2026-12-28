@@ -1,0 +1,206 @@
+/* =====================================================================
+   CAV – design system della suite (versione 2)
+   Identico in: hub, arena, audio, classics, materials. Modificare SOLO qui
+   e copiare il file in tutte le app (vedi CONFIGURAZIONE.md, sezione 10).
+   Tipografia: Bowlby One (titoli), Nunito (testi).
+   Scala: spaziature 4px, raggi 12/18/26px, ombre a 3 livelli.
+   ===================================================================== */
+
+:root {
+  /* Colori di base */
+  --cav-ink: #140a3c;
+  --cav-ink-2: #0d0630;
+  --cav-violet: #6d3df0;
+  --cav-violet-2: #4f2ba4;
+  --cav-pink: #ff3d8b;
+  --cav-yellow: #ffd23f;
+  --cav-mint: #2ef2c0;
+  /* Superfici */
+  --cav-surface: rgba(20, 12, 70, 0.78);
+  --cav-surface-2: rgba(31, 17, 112, 0.92);
+  --cav-card: #1f1170;
+  --cav-line: rgba(255, 255, 255, 0.14);
+  --cav-line-strong: rgba(109, 61, 240, 0.7);
+  /* Testo */
+  --cav-text: #ffffff;
+  --cav-muted: #cdc4f2;
+  --cav-faint: #9d93d0;
+  /* Forme */
+  --cav-radius-sm: 12px;
+  --cav-radius: 18px;
+  --cav-radius-lg: 26px;
+  /* Ombre e luci */
+  --cav-shadow-1: 0 2px 8px rgba(5, 2, 25, 0.35);
+  --cav-shadow-2: 0 10px 30px rgba(5, 2, 25, 0.5);
+  --cav-shadow-3: 0 24px 60px rgba(5, 2, 25, 0.65);
+  --cav-glow: 0 0 22px rgba(46, 242, 192, 0.35);
+  /* Movimento */
+  --cav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cav-fast: 0.18s;
+  --cav-slow: 0.55s;
+  /* Font */
+  --cav-display: "Bowlby One", Impact, "Arial Black", sans-serif;
+  --cav-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Scala tipografica */
+  --cav-fs-xs: 0.78rem;
+  --cav-fs-sm: 0.9rem;
+  --cav-fs-md: 1rem;
+  --cav-fs-lg: 1.2rem;
+  --cav-fs-xl: 1.6rem;
+  --cav-fs-2xl: clamp(2rem, 5vw, 3.2rem);
+  /* Spaziature */
+  --cav-s1: 4px; --cav-s2: 8px; --cav-s3: 12px; --cav-s4: 16px;
+  --cav-s5: 24px; --cav-s6: 32px; --cav-s7: 48px;
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh;
+  font-family: var(--cav-body); font-weight: 600; font-size: var(--cav-fs-md);
+  line-height: 1.55; color: var(--cav-text);
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(109, 61, 240, 0.55), transparent 60%),
+    radial-gradient(800px 500px at 110% 110%, rgba(255, 61, 139, 0.35), transparent 60%),
+    linear-gradient(160deg, #3a14a8 0%, var(--cav-ink) 55%, #5a0f72 100%) fixed;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+::selection { background: var(--cav-mint); color: var(--cav-ink); }
+h1, h2, h3, .cav-display { font-family: var(--cav-display); font-weight: 400; letter-spacing: 0.2px; line-height: 1.15; margin: 0 0 var(--cav-s2); }
+h1 { font-size: var(--cav-fs-2xl); }
+h2 { font-size: var(--cav-fs-xl); }
+h3 { font-size: var(--cav-fs-lg); }
+p { margin: 0 0 var(--cav-s3); color: var(--cav-muted); }
+a { color: var(--cav-yellow); text-underline-offset: 3px; transition: color var(--cav-fast); }
+a:hover { color: #fff2b0; }
+small, .cav-small { font-size: var(--cav-fs-sm); color: var(--cav-muted); }
+:focus-visible { outline: 3px solid var(--cav-mint); outline-offset: 3px; border-radius: 10px; }
+
+/* ---------- Pulsanti ---------- */
+.cav-btn, button.cav-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--cav-s2);
+  min-height: 44px; padding: 10px 20px; border: 0; border-radius: 999px;
+  font-family: var(--cav-body); font-weight: 900; font-size: var(--cav-fs-md);
+  color: var(--cav-ink); background: var(--cav-yellow);
+  box-shadow: 0 6px 0 #b08a14, var(--cav-shadow-2);
+  cursor: pointer; text-decoration: none; position: relative; overflow: hidden;
+  transition: transform var(--cav-fast) var(--cav-ease), box-shadow var(--cav-fast) var(--cav-ease), filter var(--cav-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.cav-btn:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 8px 0 #b08a14, 0 14px 26px rgba(0, 0, 0, 0.35); }
+.cav-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b08a14; }
+.cav-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; filter: none; }
+.cav-btn--pink { background: var(--cav-pink); color: #fff; box-shadow: 0 6px 0 #b0225a, var(--cav-shadow-2); }
+.cav-btn--pink:hover { box-shadow: 0 8px 0 #b0225a, 0 14px 26px rgba(0, 0, 0, 0.35); }
+.cav-btn--ghost { background: rgba(255, 255, 255, 0.04); color: #fff; box-shadow: inset 0 0 0 2px var(--cav-line); }
+.cav-btn--ghost:hover { box-shadow: inset 0 0 0 2px var(--cav-mint), var(--cav-glow); }
+.cav-btn--small { min-height: 36px; padding: 6px 14px; font-size: var(--cav-fs-sm); }
+.cav-btn--shine::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+}
+.cav-btn--shine:hover::after { transform: translateX(120%); transition: transform 0.9s var(--cav-ease); }
+
+/* ---------- Schede e superfici ---------- */
+.cav-card {
+  background: linear-gradient(180deg, var(--cav-surface-2), var(--cav-surface));
+  border: 2px solid var(--cav-line-strong);
+  border-radius: var(--cav-radius-lg);
+  padding: var(--cav-s5);
+  box-shadow: var(--cav-shadow-2);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s var(--cav-ease), box-shadow 0.25s var(--cav-ease), border-color 0.25s;
+}
+.cav-card--hover:hover { transform: translateY(-5px); border-color: var(--cav-mint); box-shadow: var(--cav-shadow-2), var(--cav-glow); }
+.cav-surface { background: var(--cav-surface); border: 1px solid var(--cav-line); border-radius: var(--cav-radius); padding: var(--cav-s4); }
+.cav-divider { height: 1px; background: var(--cav-line); margin: var(--cav-s4) 0; border: 0; }
+
+/* ---------- Campi ---------- */
+input, select, textarea {
+  font-family: var(--cav-body); font-weight: 700; font-size: 16px;
+  color: var(--cav-text); background: rgba(13, 6, 48, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.22); border-radius: var(--cav-radius-sm);
+  padding: 11px 13px; width: 100%; min-height: 44px; box-sizing: border-box;
+  transition: border-color var(--cav-fast), box-shadow var(--cav-fast);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cav-mint); box-shadow: var(--cav-glow); }
+input::placeholder, textarea::placeholder { color: var(--cav-faint); }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.6; }
+label { font-weight: 800; font-size: var(--cav-fs-sm); color: var(--cav-muted); }
+
+/* ---------- Badge, pillole, stati ---------- */
+.cav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  font-weight: 900; font-size: var(--cav-fs-xs); color: var(--cav-ink);
+  background: var(--cav-mint); box-shadow: 0 0 14px rgba(46, 242, 192, 0.35);
+}
+.cav-pill--muted { background: rgba(255, 255, 255, 0.1); color: var(--cav-text); box-shadow: none; }
+.cav-pill--danger { background: var(--cav-pink); color: #fff; box-shadow: none; }
+.cav-empty { text-align: center; padding: var(--cav-s6) var(--cav-s4); color: var(--cav-muted); }
+.cav-empty b { display: block; font-family: var(--cav-display); font-weight: 400; color: var(--cav-yellow); font-size: var(--cav-fs-lg); margin-bottom: var(--cav-s2); }
+
+/* ---------- Caricamento ---------- */
+.cav-skeleton {
+  border-radius: var(--cav-radius); min-height: 90px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%; animation: cav-skel 1.4s linear infinite;
+}
+@keyframes cav-skel { to { background-position: -200% 0; } }
+
+/* ---------- Messaggi di stato ---------- */
+.cav-alert { border-radius: var(--cav-radius-sm); padding: var(--cav-s3) var(--cav-s4); font-weight: 800; border: 1px solid; }
+.cav-alert--ok { background: rgba(46, 242, 192, 0.12); border-color: rgba(46, 242, 192, 0.5); color: var(--cav-mint); }
+.cav-alert--err { background: rgba(255, 61, 139, 0.12); border-color: rgba(255, 61, 139, 0.55); color: #ffb3cc; }
+.cav-alert--info { background: rgba(255, 210, 63, 0.1); border-color: rgba(255, 210, 63, 0.45); color: #fff8d6; }
+
+/* ---------- Finestre modali ---------- */
+.cav-modal-ov { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: var(--cav-s4); background: rgba(8, 4, 30, 0.72); backdrop-filter: blur(5px); animation: cav-fade 0.3s ease both; }
+.cav-modal { width: min(460px, 100%); max-height: 92vh; overflow: auto; animation: cav-pop 0.45s var(--cav-ease) both; }
+
+/* ---------- Titoli e decorazioni ---------- */
+.cav-title-shine {
+  background: linear-gradient(90deg, var(--cav-yellow), #fff7c2, var(--cav-yellow), var(--cav-mint));
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: cav-shine 6s linear infinite;
+}
+.cav-dots::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35;
+  background: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px) 0 0 / 34px 34px;
+  animation: cav-drift 14s linear infinite;
+}
+
+/* ---------- Animazioni ---------- */
+@keyframes cav-shine { to { background-position: 300% 0; } }
+@keyframes cav-drift { to { background-position: 34px 68px; } }
+@keyframes cav-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes cav-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes cav-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes cav-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cav-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(46, 242, 192, 0.55); } 50% { box-shadow: 0 0 0 12px rgba(46, 242, 192, 0); } }
+.cav-enter { animation: cav-rise var(--cav-slow) var(--cav-ease) both; }
+.cav-enter-2 { animation-delay: 0.08s; }
+.cav-enter-3 { animation-delay: 0.16s; }
+.cav-enter-4 { animation-delay: 0.24s; }
+.cav-float { animation: cav-float 5s ease-in-out infinite; }
+.cav-pop { animation: cav-pop 0.5s var(--cav-ease) both; }
+.cav-pulse { animation: cav-pulse 2.2s ease-in-out infinite; }
+
+/* ---------- Scorrimento ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--cav-violet); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  :root { --cav-s5: 18px; --cav-s6: 24px; }
+  .cav-card { padding: var(--cav-s4); border-radius: var(--cav-radius); }
+  .cav-btn { min-height: 48px; }
+}
+
+/* ---------- Riduzione del movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+  }
+}

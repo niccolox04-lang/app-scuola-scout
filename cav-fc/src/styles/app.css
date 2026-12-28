@@ -1,0 +1,39 @@
+.app-shell,
+.app-centered {
+  min-height: 100dvh;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 5rem);
+}
+
+.app-tagline {
+  margin: 0;
+  color: var(--c-muted);
+  letter-spacing: 0.12em;
+}
+
+.demo-banner {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--c-red);
+  font-size: 0.9rem;
+}
+
+.app-demo-btn {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--c-grey);
+  background: transparent;
+  color: var(--c-text);
+  cursor: pointer;
+}

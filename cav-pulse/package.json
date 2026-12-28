@@ -1,0 +1,36 @@
+{
+  "name": "cav-pulse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --exclude tests/sql.test.ts --exclude tests/sql.adapter.test.ts --exclude tests/sql.reads.test.ts && vitest run tests/sql.test.ts tests/sql.adapter.test.ts tests/sql.reads.test.ts",
+    "check": "tsc --noEmit && npm run test && vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "5.3.0",
+    "@fontsource/cinzel": "5.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.7",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "jsdom": "31.0.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  }
+}

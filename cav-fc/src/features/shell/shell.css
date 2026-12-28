@@ -1,0 +1,67 @@
+.br { display: flex; align-items: center; gap: var(--space-3); text-align: left; }
+.br-crest { flex: none; }
+.br-name {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.br-name em { color: var(--c-accent); font-style: inherit; }
+.br-sub { display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-muted); }
+
+/* Telefono: barra in basso a portata di pollice. */
+.nb-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 0 var(--space-1) env(safe-area-inset-bottom, 0px);
+  background: rgba(13, 16, 23, 0.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--c-line);
+}
+.nb-brand { display: none; }
+.nb-item {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 62px;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color var(--motion-fast);
+}
+.nb-item:hover { color: var(--c-text); }
+.nb-item[aria-current='page'] { color: var(--c-text); box-shadow: inset 0 3px 0 var(--c-accent); }
+.nb-item[aria-current='page'] svg { color: var(--c-accent); }
+
+.app-main-frame { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+
+/* Desktop: barra in alto con il marchio. */
+@media (min-width: 860px) {
+  .nb-bar {
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--space-1);
+    padding: 0 var(--space-6);
+    border-top: 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .nb-brand { display: flex; align-items: center; margin-right: auto; }
+  .nb-item { display: flex; align-items: center; gap: var(--space-2); min-height: 68px; padding: 0 var(--space-4); font-size: 0.85rem; }
+  .nb-item:last-child { margin-right: auto; }
+  .nb-item[aria-current='page'] { box-shadow: inset 0 -3px 0 var(--c-accent); }
+  .app-main-frame { padding: 68px 0 var(--space-8); }
+}

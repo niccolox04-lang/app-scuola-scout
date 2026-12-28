@@ -1,0 +1,186 @@
+[
+{
+"word": "filosofia",
+"status": "documentata",
+"origin": "gr. φιλοσοφία",
+"parts": [
+{
+"form": "φίλος",
+"lang": "grc",
+"gloss": "amico, che ama"
+},
+{
+"form": "σοφία",
+"lang": "grc",
+"gloss": "sapienza"
+}
+],
+"family": [
+"filosofo",
+"filologia",
+"filantropo"
+],
+"note": "Composto greco: «amore della sapienza»."
+},
+{
+"word": "democrazia",
+"status": "documentata",
+"origin": "gr. δημοκρατία",
+"parts": [
+{
+"form": "δῆμος",
+"lang": "grc",
+"gloss": "popolo"
+},
+{
+"form": "κράτος",
+"lang": "grc",
+"gloss": "potere, forza"
+}
+],
+"family": [
+"demagogo",
+"aristocrazia",
+"teocrazia"
+],
+"note": "«Potere del popolo»."
+},
+{
+"word": "psicologia",
+"status": "formazione moderna",
+"origin": "neolatino su elementi greci",
+"parts": [
+{
+"form": "ψυχή",
+"lang": "grc",
+"gloss": "anima, respiro vitale"
+},
+{
+"form": "λόγος",
+"lang": "grc",
+"gloss": "discorso, studio"
+}
+],
+"family": [
+"psiche",
+"psichiatria",
+"filologia"
+],
+"note": "Il termine non è attestato in greco antico: è una formazione moderna (neolatina) su radici greche."
+},
+{
+"word": "geometria",
+"status": "documentata",
+"origin": "gr. γεωμετρία",
+"parts": [
+{
+"form": "γῆ",
+"lang": "grc",
+"gloss": "terra"
+},
+{
+"form": "μέτρον",
+"lang": "grc",
+"gloss": "misura"
+}
+],
+"family": [
+"geografia",
+"geologia",
+"simmetria",
+"perimetro"
+],
+"note": "Originariamente «misurazione della terra»."
+},
+{
+"word": "astronomia",
+"status": "documentata",
+"origin": "gr. ἀστρονομία",
+"parts": [
+{
+"form": "ἄστρον",
+"lang": "grc",
+"gloss": "astro"
+},
+{
+"form": "νόμος",
+"lang": "grc",
+"gloss": "legge, norma"
+}
+],
+"family": [
+"astro",
+"asteroide",
+"economia",
+"autonomia"
+],
+"note": "«Insieme delle leggi degli astri»."
+},
+{
+"word": "educazione",
+"status": "documentata, con interpretazione discussa",
+"origin": "lat. ēducātiō, da ēducāre",
+"parts": [
+{
+"form": "ēducāre",
+"lang": "lat",
+"gloss": "allevare, istruire"
+},
+{
+"form": "ēdūcere",
+"lang": "lat",
+"gloss": "condurre fuori"
+}
+],
+"family": [
+"educare",
+"educatore",
+"dedurre",
+"produrre",
+"condurre"
+],
+"note": "Educare ed educere sono forme affini. L'idea di «trarre fuori» le capacità dell'allievo è un'interpretazione tradizionale, non una derivazione certa: l'uso latino di educare è «allevare»."
+},
+{
+"word": "cultura",
+"status": "documentata",
+"origin": "lat. cultūra, da colere",
+"parts": [
+{
+"form": "colere",
+"lang": "lat",
+"gloss": "coltivare, abitare, onorare"
+}
+],
+"family": [
+"coltivare",
+"culto",
+"agricoltura",
+"colonia"
+],
+"note": "Il senso figurato di «formazione dello spirito» è già in Cicerone (cultura animi)."
+},
+{
+"word": "repubblica",
+"status": "documentata",
+"origin": "lat. rēs pūblica",
+"parts": [
+{
+"form": "rēs",
+"lang": "lat",
+"gloss": "cosa, affare"
+},
+{
+"form": "pūblicus",
+"lang": "lat",
+"gloss": "del popolo, pubblico"
+}
+],
+"family": [
+"pubblico",
+"pubblicare",
+"pubblicità"
+],
+"note": "«Cosa pubblica». Pūblicus è legato a populus (forma arcaica poplicus)."
+}
+]

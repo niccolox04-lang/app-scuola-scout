@@ -1,0 +1,38 @@
+{
+  "name": "cav-materials",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test:storage": "node scripts/esegui.mjs scripts/test-storage.mts",
+    "sync:formati": "node scripts/sync-formati.mjs",
+    "test:server": "node scripts/esegui.mjs scripts/test-server.mts",
+    "test:sql": "node scripts/esegui.mjs scripts/test-sql.mts",
+    "test:filtri": "node scripts/esegui.mjs scripts/test-filtri.mts",
+    "test:sessioni": "node scripts/esegui.mjs scripts/test-sessioni.mts",
+    "test:tutto": "npm run sync:formati -- --check && npm run test:storage && npm run test:server && npm run test:sql && npm run test:filtri"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "dompurify": "3.5.1",
+    "fflate": "0.8.4",
+    "mammoth": "1.13.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.8.69",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "0.160.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  }
+}

@@ -1,0 +1,84 @@
+@import '@fontsource/young-serif';
+@import '@fontsource-variable/figtree';
+
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#f3f0ff, #130e30);
+  --carta: light-dark(#ffffff, #221b4f);
+  --carta2: light-dark(#e9e4fb, #31296b);
+  --ink: light-dark(#211c4a, #f1efff);
+  --tenue: light-dark(#5e578c, #b1abdb);
+  --linea: light-dark(#dcd6f5, #443a86); --linea-s: light-dark(#cfc7ee, #171140); --scelto: light-dark(#ebe7ff, #3a3190);
+  --ombra: 0 12px 30px -8px light-dark(#3b2f8a2e, #04021480); --lume: inset 0 1px 0 light-dark(#ffffff, #ffffff17);
+  --indaco: #4a3fc4; --indaco-s: #342b98;
+  --viola: #8441cf; --viola-s: #632ba1;
+  --rosa: #d6336f; --rosa-s: #a32052;
+  --menta: #0a805d; --menta-s: #07664a; --menta-l: #3ddaa8;
+  --cielo: #1974c4; --cielo-s: #165d9b;
+  --corallo: #c84721; --corallo-s: #a23b1c;
+  --oro: #f3b62f; --oro-s: #c78a0c;
+  --accento: light-dark(#4a3fc4, #a9a0ff);
+  --ok: light-dark(#0a7355, #4be0b1); --ok-f: light-dark(#d5f5ea, #0f4134);
+  --no: light-dark(#b3244f, #ff93b2); --no-f: light-dark(#fde1e9, #4e1730);
+  --c-l: #eae7fb; --c-d: #8a82d8; --c-ink-l: #6d64c4; --c-ink-d: #f0eeff;
+  --titoli: 'Young Serif', Georgia, serif;
+  --r: 16px; --r2: 24px;
+  --molla: cubic-bezier(.3, 1.5, .5, 1); --dolce: cubic-bezier(.2, .8, .3, 1);
+}
+:root[data-tema=chiaro] { color-scheme: light } :root[data-tema=scuro] { color-scheme: dark }
+:root[data-scacchiera=legno] { --c-l: #f2dfc1; --c-d: #b98658; --c-ink-l: #96643a; --c-ink-d: #fff3df }
+:root[data-scacchiera=bosco] { --c-l: #eef0dc; --c-d: #6f9a76; --c-ink-l: #4d7655; --c-ink-d: #f5f8e9 }
+:root[data-scacchiera=carta] { --c-l: #fbfaf6; --c-d: #b9bccb; --c-ink-l: #7c8096; --c-ink-d: #ffffff }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 90px }
+body { margin: 0; min-height: 100dvh; background: radial-gradient(60vw 420px at 88% -80px, light-dark(#ffd9e8b3, #6a236066), transparent), radial-gradient(70vw 520px at 8% -120px, light-dark(#d5ccff, #3d2f9e80), transparent) no-repeat, var(--fondo); color: var(--ink); font: 400 16px/1.5 'Figtree Variable', system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3, p { margin: 0 }
+h1, h2 { font-family: var(--titoli); font-weight: 400; line-height: 1.12; text-wrap: balance }
+h1 { font-size: clamp(32px, 6vw, 46px) } h2 { font-size: 25px } h3 { font-size: 17px; font-weight: 700; line-height: 1.3 }
+a { color: var(--accento) } small { font-size: 14px; color: var(--tenue) }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer } button:disabled { cursor: default }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px }
+.ic { width: 24px; height: 24px; flex: none }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+/* tasti: rilievo che si abbassa quando li premi */
+.tasto { --f: var(--indaco); --s: var(--indaco-s); display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 10px 22px; border: 0; border-radius: var(--r); background: linear-gradient(180deg, color-mix(in oklab, var(--f), #fff 9%), var(--f) 55%); color: #fff; font-weight: 750; font-size: 16.500px; line-height: 1.2; text-decoration: none; box-shadow: inset 0 2px 0 #ffffff33, 0 5px 0 var(--s), 0 12px 18px -8px color-mix(in srgb, var(--s) 60%, transparent); transition: transform .08s, box-shadow .08s, filter .15s; touch-action: manipulation }
+.tasto:hover:not(:disabled) { filter: brightness(1.08) } .tasto:active:not(:disabled) { transform: translateY(5px); box-shadow: inset 0 2px 0 #ffffff33, 0 0 0 var(--s) }
+.tasto:disabled { opacity: .5 } .tasto.largo { width: 100% }
+.t-menta { --f: var(--menta); --s: var(--menta-s) } .t-rosa { --f: var(--rosa); --s: var(--rosa-s) } .t-corallo { --f: var(--corallo); --s: var(--corallo-s) }
+.t-chiaro { --f: var(--carta); --s: var(--linea-s); color: var(--ink); border: 2px solid var(--linea); background: var(--carta) }
+.t-testo { background: none; box-shadow: none; color: var(--accento); padding-inline: 12px } .t-testo:active:not(:disabled) { transform: none; box-shadow: none }
+.tondo { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--carta2); color: var(--ink); text-decoration: none; flex: none }
+.tondo:hover { filter: brightness(.96) } .tondo:disabled { opacity: .4 } .tondo[aria-pressed=true] { background: var(--indaco); color: #fff }
+.gira { width: 20px; height: 20px; border-radius: 50%; border: 3px solid currentColor; border-right-color: transparent; animation: gira .8s linear infinite }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center } .colonna { display: flex; flex-direction: column; gap: 14px }
+.foglio { background: var(--carta); border-radius: var(--r2); padding: 22px; box-shadow: var(--lume), var(--ombra) }
+.spazio { flex: 1 }
+
+.barra { height: 16px; border-radius: 9px; background: var(--carta2); box-shadow: inset 0 2px 3px #150f4024; overflow: hidden } .barra i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(#7df0c8 0 30%, #2fcf9d 45%, #1fb98a); transform-origin: left; transition: transform .5s var(--dolce) }
+.scelte { display: flex; flex-wrap: wrap; gap: 8px } .scelte button { flex: 1 1 auto; min-height: 48px; padding: 7px 14px; border-radius: 14px; border: 2px solid var(--linea); background: var(--carta); box-shadow: 0 3px 0 var(--linea-s); font-weight: 650; line-height: 1.25; transition: transform .1s, box-shadow .1s } .scelte button:active { transform: translateY(3px); box-shadow: none }
+.scelte small { display: block; font-weight: 400; font-size: 13px } .scelte [aria-pressed=true] { border-color: var(--accento); background: var(--scelto); box-shadow: 0 3px 0 var(--accento) } .scelte [aria-pressed=true] small { color: inherit }
+.campo { display: grid; gap: 6px } .campo > span { font-weight: 600 } .campo input, .campo select, .riga-invio input { width: 100%; min-height: 52px; padding: 10px 16px; border-radius: 14px; border: 2px solid var(--linea); background: var(--carta); font-size: 16px } .campo input:focus, .campo select:focus, .riga-invio input:focus { outline: 0; border-color: var(--accento) } .campo input[aria-invalid=true] { border-color: var(--no) }
+.campo small.err, .err { color: var(--no) } .campo small.ok { color: var(--ok) }
+.spunta { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 8px 0; cursor: pointer } .spunta input { width: 24px; height: 24px; margin: 0; accent-color: var(--indaco); flex: none }
+.riga-invio { display: flex; gap: 8px }
+
+.avatar { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 32%; background: radial-gradient(circle at 50% 20%, #ffffff4d, transparent 62%) var(--indaco); box-shadow: inset 0 0 0 2px #ffffff40, inset 0 -3px 6px #150f4040; flex: none } .avatar .pz { width: 80%; height: 80%; filter: drop-shadow(0 2px 1px #150f4059) }
+.av-viola { background-color: var(--viola) } .av-rosa { background-color: var(--rosa) } .av-menta { background-color: var(--menta) } .av-cielo { background-color: var(--cielo) } .av-corallo { background-color: var(--corallo) } .av-grigio { background-color: #8984a8 } .av-oro { background-color: var(--oro) }
+.punto { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--menta-l); border: 3px solid var(--carta) }
+.gioc { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; min-height: 44px } .gioc b { display: block; line-height: 1.25; overflow-wrap: anywhere } .gioc small { display: block; line-height: 1.3 } a.gioc:hover b { text-decoration: underline }
+
+.dialogo { border: 0; padding: 0; border-radius: var(--r2); background: var(--carta); color: var(--ink); width: min(94vw, 480px); max-height: 90dvh; box-shadow: 0 30px 80px #0b083080; overflow: auto } .dialogo::backdrop { background: #100a34c4; backdrop-filter: blur(5px) } .dialogo > div:last-child { padding: 22px; display: grid; gap: 16px } .dialogo header { display: flex; align-items: center; justify-content: space-between; gap: 12px } .dialogo[open] { animation: su .25s var(--dolce) }
+.vuoto, .caricamento { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 30px 16px } .vuoto .camillo, .caricamento .camillo { width: 96px } .vuoto p { max-width: 42ch; color: var(--tenue) } .caricamento { min-height: 50vh; align-content: center } .caricamento .camillo { animation: dondola 1.6s ease-in-out infinite }
+.toasts { position: fixed; z-index: 60; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; gap: 8px; width: max-content; max-width: 92vw; pointer-events: none } .toast { padding: 13px 20px; border-radius: 16px; background: #211c4a; color: #fff; font-weight: 600; animation: su .25s var(--dolce); box-shadow: 0 8px 30px #0b083055; text-align: center } .toast.err { background: #8d1b3f } .toast.xp { background: var(--oro); color: #2f1f00 }
+
+.camillo { display: block; width: 110px; height: auto; overflow: visible } .cm-ombra { fill: #1a155018 } .cm-avorio { fill: #fff6e4 } .cm-luce { fill: #ffffff } .cm-base { fill: #f4dfba } .cm-base2 { fill: #dcbf8f } .cm-barba { fill: #a8572b } .cm-lenti { fill: none; stroke: #2b2459; stroke-width: 2.600; stroke-linecap: round } .cm-lenti circle { fill: #ffffff66 } .cm-occhio { fill: #2b2459 } .cm-tratto { fill: none; stroke: #2b2459; stroke-width: 3; stroke-linecap: round } .cm-bocca { fill: #7a2035 } .cm-fiocco { fill: var(--rosa) } .cm-nodo { fill: var(--rosa-s) } .cm-braccia path { fill: none; stroke: #f4dfba; stroke-width: 9; stroke-linecap: round } .cm-braccia circle { fill: #fff6e4 } .cm-corona { fill: var(--oro); stroke: var(--oro-s); stroke-width: 2; stroke-linejoin: round }
+.cm-occhi { animation: occhi 4.5s infinite; transform-origin: 70px 47px } .u-festa .cm-corpo { animation: salta .6s var(--dolce) 3 alternate; transform-origin: 70px 162px }
+.dice { display: flex; align-items: flex-end; gap: 14px } .dice .camillo { width: 76px; flex: none } .fumetto { position: relative; background: var(--carta); border-radius: 20px 20px 20px 6px; padding: 14px 18px; margin-bottom: 18px } .fumetto h2 { margin-bottom: 6px }
+
+.coriandoli { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 50 } .coriandoli i { position: absolute; top: -20px; width: 11px; height: 16px; border-radius: 3px; animation: cade 2.6s ease-in forwards } .coriandoli .c0 { background: var(--oro) } .coriandoli .c1 { background: #ff6c9f } .coriandoli .c2 { background: var(--menta-l) } .coriandoli .c3 { background: #8f84ff } .coriandoli .c4 { background: #5cb6ff }
+
+@keyframes gira { to { transform: rotate(1turn) } } @keyframes su { from { opacity: 0; transform: translateY(14px) } } @keyframes dondola { 50% { transform: rotate(5deg) } } @keyframes salta { to { transform: translateY(-12px) scaleY(1.03) } } @keyframes occhi { 0%, 94%, 100% { transform: none } 97% { transform: scaleY(.1) } } @keyframes cade { to { transform: translate(var(--w), 105vh) rotate(var(--r)) } } @keyframes trema { 25% { transform: translateX(-7px) } 75% { transform: translateX(7px) } } @keyframes batte { 50% { transform: scale(1.06) } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important } .coriandoli { display: none } }

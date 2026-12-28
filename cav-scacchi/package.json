@@ -1,0 +1,37 @@
+{
+  "name": "cav-scacchi",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "locale": "node locale/avvia.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:db": "vitest run --config vitest.db.config.ts",
+    "build": "tsc --noEmit && vite build",
+    "check": "npm run typecheck && npm test && npm run test:db && vite build",
+    "verifica:supabase": "node scripts/verifica-supabase.mjs",
+    "chiavi": "node --no-warnings scripts/chiavi-ia.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource/young-serif": "5.3.1",
+    "@supabase/supabase-js": "2.121.0",
+    "chess.js": "1.4.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.16",
+    "@types/node": "24.19.5",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "5.6.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12",
+    "ws": "8.23.4"
+  }
+}

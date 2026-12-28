@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookie e archiviazione nel browser – CAV Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@600;800;900&display=swap"><link rel="stylesheet" href="cav-theme.css">
+<style>
+:root{--n:#140a3c;--v:#6d3df0;--y:#ffd23f;--m:#2ef2c0;--txt:#fff;--mut:#c9bfef}
+*{box-sizing:border-box}body{margin:0;font:600 16px/1.6 Nunito,system-ui,sans-serif;color:var(--txt);background:linear-gradient(160deg,#3a14a8,#140a3c 55%,#5a0f72) fixed;min-height:100vh}
+header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--m);background:#0d0630cc}
+header a{color:var(--y);text-decoration:none;font-family:'Bowlby One',Impact,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+h1{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;color:var(--y);font-size:clamp(1.7rem,4vw,2.4rem)}
+h2{font-size:1.15rem;color:var(--m);margin:28px 0 6px}
+p,li{color:#f2eeff} ul{padding-left:20px} a{color:var(--y)}
+.box{background:#1f1170e6;border:2px solid var(--v);border-radius:18px;padding:20px 22px}
+.placeholder{background:#ffd23f22;border-radius:6px;padding:0 4px;color:var(--y)}
+.nota{color:var(--mut);font-size:.9rem}
+footer{text-align:center;padding:20px;color:var(--mut);font-size:.9rem;border-top:2px solid #ffffff22}
+.bozza{background:#ff3d8b26;border:2px solid #ff7ab0;border-radius:14px;padding:12px 14px;margin:0 0 18px;color:#fff}
+.vers{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}th,td{border:1px solid #ffffff33;padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--m)}.avv{background:#ffd23f22;border:2px solid var(--y);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+</style></head><body>
+<header><a href="index.html">CAV</a><a href="index.html">← Torna al sito</a></header>
+<main><div class="box">
+<h1>Cookie e archiviazione nel browser</h1>
+<p class="vers">Versione 1.0 · 9 dicembre 2026</p>
+<p>CAV Suite non usa cookie di profilazione, pubblicità o analisi. Usa solo strumenti tecnici necessari, per i quali non serve il consenso (art. 122 Codice privacy; linee guida del Garante su cookie e altri strumenti di tracciamento).</p>
+<table><tr><th>Cosa</th><th>Dove</th><th>A cosa serve / durata</th></tr>
+<tr><td>Sessione di accesso (token di Supabase)</td><td>localStorage del browser</td><td>Ti tiene connesso; fino all'uscita dall'account</td></tr>
+<tr><td><code>cav_sess</code></td><td>cookie tecnico (HttpOnly, Secure, SameSite=Strict) sulle quattro app</td><td>Consente l'apertura dell'app dopo l'accesso dall'Hub; 8 ore</td></tr>
+<tr><td>Dati del passaggio Hub → app</td><td>sessionStorage</td><td>Solo durante l'ingresso nell'app, pochi minuti</td></tr>
+<tr><td>Tutorial visti, ultima app usata, preferenze</td><td>localStorage</td><td>Preferenze dell'interfaccia; fino a cancellazione dei dati del sito</td></tr></table>
+<h2>Servizi di terzi caricati dalle pagine</h2>
+<p>Le pagine caricano caratteri da <b>Google Fonts</b> e librerie da <b>jsDelivr</b> (e Arena anche da <b>cdnjs</b>). Quando apri una pagina, il tuo browser contatta questi servizi, che ricevono il tuo indirizzo IP e dati tecnici del browser. Non li usiamo per tracciarti, ma non controlliamo cosa fanno i loro server. Dettagli nell'<a href="informativa.html">informativa privacy</a>.</p>
+<h2>Come cancellare i dati</h2>
+<p>Esci dall'account oppure cancella i dati del sito dalle impostazioni del browser: perdi la sessione e le preferenze locali.</p>
+</div></main>
+<footer><a href="informativa.html">Privacy</a> · <a href="termini.html">Termini e regole</a> · <a href="cookie.html">Cookie</a> · <a href="guida.html">Guida</a> · <a href="contatti.html">Contatti</a><br>CAV Suite è un progetto di studenti per la comunità del Liceo Classico e Musicale Cavour di Torino. Non è un servizio ufficiale dell'istituto.</footer>
+</body></html>

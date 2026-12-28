@@ -1,0 +1,66 @@
+/* CAV-FC · strato "premium": aurora animata, vetro, ingressi fluidi, micro-interazioni.
+   Solo CSS, nessuna risorsa esterna; tutto è disattivato con prefers-reduced-motion. */
+
+html::before {
+  content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, rgba(201, 31, 50, 0.22), transparent 70%),
+    radial-gradient(38% 34% at 80% 20%, rgba(246, 196, 83, 0.16), transparent 70%),
+    radial-gradient(45% 40% at 55% 85%, rgba(110, 66, 190, 0.18), transparent 70%);
+  animation: pr-aurora 26s ease-in-out infinite alternate;
+}
+@keyframes pr-aurora { to { transform: translate3d(4%, -3%, 0) rotate(6deg) scale(1.08); } }
+
+/* Barra di navigazione in vetro con indicatore luminoso */
+.nb-bar { background: rgba(12, 10, 20, 0.72); backdrop-filter: blur(20px) saturate(1.5); border-color: rgba(246, 196, 83, 0.2); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35); }
+.nb-item { position: relative; transition: color var(--motion-fast), transform var(--motion-fast); }
+.nb-item svg { transition: transform var(--motion-base) cubic-bezier(0.3, 1.6, 0.5, 1), filter var(--motion-base); }
+.nb-item:hover svg { transform: translateY(-2px) scale(1.08); }
+.nb-item[aria-current='page'] svg { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(246, 196, 83, 0.7)); }
+.nb-item[aria-current='page']::after { content: ''; position: absolute; inset: 8px 6px; z-index: -1; border-radius: 14px; background: radial-gradient(circle at 50% 0, rgba(246, 196, 83, 0.18), transparent 75%); }
+
+/* Ricerca nella testata */
+body .db-search { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--c-line-strong); border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04); color: var(--c-text); cursor: pointer; transition: transform var(--motion-fast), background var(--motion-fast); }
+body .db-search:hover { transform: scale(1.06); background: rgba(246, 196, 83, 0.14); }
+
+/* Ingresso a cascata dei contenuti */
+.db-wrap > *, .db-main > *, .db-side > * { animation: pr-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.db-wrap > :nth-child(2), .db-main > :nth-child(2), .db-side > :nth-child(2) { animation-delay: 70ms; }
+.db-wrap > :nth-child(3), .db-main > :nth-child(3), .db-side > :nth-child(3) { animation-delay: 140ms; }
+.db-wrap > :nth-child(4), .db-main > :nth-child(4), .db-side > :nth-child(4) { animation-delay: 210ms; }
+.db-wrap > :nth-child(n+5), .db-main > :nth-child(n+5) { animation-delay: 280ms; }
+@keyframes pr-rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* Schede: vetro, bordo che si accende, sollevamento */
+.db-trophy, .db-section, .fx-card, .sp-block, .ml-card, .db-stat {
+  backdrop-filter: blur(10px);
+}
+:is(.mc-card, .ml-card, .db-action, .fx-card, .fx-report-grid > *) { transition: transform var(--motion-base) cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow var(--motion-base), border-color var(--motion-base); }
+@media (hover: hover) {
+  :is(.mc-card, .ml-card, .db-action):hover { transform: translateY(-4px); border-color: var(--c-line-strong); box-shadow: var(--shadow-hero); }
+}
+
+/* Numeri e punteggi più incisivi */
+.db-stat-value { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; font-variant-numeric: tabular-nums; }
+
+/* Scheletri con riflesso */
+:is(.db-skeleton, .ml-skeleton) { position: relative; overflow: hidden; }
+:is(.db-skeleton, .ml-skeleton)::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 233, 168, 0.12) 50%, transparent 80%); animation: pr-shimmer 1.4s infinite; }
+@keyframes pr-shimmer { to { transform: translateX(100%); } }
+
+/* Pulsante principale con riflesso al passaggio */
+body :is(.sp-submit, .ad-submit, .auth-submit, .np-submit, .md-submit, .cp-submit, .ci-submit) { position: relative; overflow: hidden; }
+body :is(.sp-submit, .ad-submit, .auth-submit, .np-submit, .md-submit, .cp-submit, .ci-submit)::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); }
+body :is(.sp-submit, .ad-submit, .auth-submit, .np-submit, .md-submit, .cp-submit, .ci-submit):hover:not(:disabled)::after { transform: translateX(120%) skewX(-20deg); transition: transform 700ms; }
+
+/* Barra di scorrimento coerente */
+* { scrollbar-width: thin; scrollbar-color: rgba(246, 196, 83, 0.4) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  html::before, .db-wrap > *, .db-main > *, .db-side > *, :is(.db-skeleton, .ml-skeleton)::after { animation: none; }
+  .nb-item svg, :is(.mc-card, .ml-card, .db-action) { transition: none; }
+}

@@ -1,0 +1,15 @@
+# Dipendenze e build
+node_modules/
+dist/
+*.log
+
+# Segreti: mai nel repository
+.env
+.env.*
+!.env.example
+
+# Impostazioni personali degli strumenti
+.claude/settings.local.json
+# Output delle anteprime locali
+qa/ui-smoke/out/
+*.zip

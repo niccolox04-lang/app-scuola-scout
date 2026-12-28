@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#140a3c">
+<title>CAV Admin Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="cav-theme.css">
+<style>
+body{margin:0;min-height:100vh}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh;position:relative;z-index:1}
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:rgba(13,6,48,.82);border-right:1px solid var(--cav-line)}
+.side .marchio{font-family:var(--cav-display);font-size:1.25rem;color:var(--cav-yellow);padding:4px 10px 14px;display:block;text-decoration:none}
+.side .marchio small{display:block;font:800 .68rem var(--cav-body);color:var(--cav-muted)}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:2px 0;border-radius:12px;color:var(--cav-muted);text-decoration:none;font:800 .93rem var(--cav-body)}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a[aria-current=page]{background:rgba(109,61,240,.45);color:#fff;box-shadow:inset 0 0 0 1px var(--cav-line-strong)}
+.nav .n{margin-left:auto;min-width:20px;text-align:center;border-radius:999px;padding:1px 7px;font:900 .72rem var(--cav-body);background:var(--cav-pink);color:#fff}
+.main{padding:18px 22px 70px;min-width:0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;position:relative}
+.bar h1{font-family:var(--cav-display);font-size:clamp(1.4rem,3vw,2rem);margin:0;flex:1 1 auto}
+.cerca{position:relative;flex:0 1 320px;min-width:200px}
+.cerca input,.filtri input,.filtri select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--cav-line);background:rgba(255,255,255,.06);color:#fff;font:700 .95rem var(--cav-body)}
+.filtri select option{color:#000}
+.risultati{position:absolute;top:44px;left:0;right:0;z-index:40;background:var(--cav-card);border:1px solid var(--cav-line-strong);border-radius:12px;max-height:340px;overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.risultati button{display:block;width:100%;text-align:left;padding:9px 12px;background:none;border:0;color:#fff;font:700 .9rem var(--cav-body);cursor:pointer}
+.risultati button:hover{background:rgba(255,255,255,.08)}
+.risultati small{color:var(--cav-faint);font-weight:700}
+.guida{margin:0 0 16px;border:1px solid var(--cav-line);border-radius:16px;background:rgba(255,255,255,.04)}
+.guida summary{cursor:pointer;padding:12px 16px;font:900 .95rem var(--cav-body);color:var(--cav-yellow)}
+.guida .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:0 16px 14px}
+.guida .g div{background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.45;color:var(--cav-muted)}
+.guida .g b{display:block;color:#fff;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.guida .g .no b{color:var(--cav-pink)}.guida .g .si b{color:var(--cav-mint)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.k{padding:14px 16px;border-radius:16px;background:var(--cav-surface);border:1px solid var(--cav-line)}
+.k small{display:block;color:var(--cav-faint);font:800 .75rem var(--cav-body);text-transform:uppercase;letter-spacing:.5px}
+.k b{display:block;font:900 1.9rem var(--cav-body);margin:2px 0}
+.k span{font-size:.82rem;color:var(--cav-muted)}
+.k.ok{border-color:rgba(46,242,192,.5)}.k.warn{border-color:rgba(255,210,63,.6)}.k.bad{border-color:rgba(255,61,139,.7)}
+.box{padding:16px;border-radius:18px;background:var(--cav-surface);border:1px solid var(--cav-line);margin-bottom:16px}
+.box h2{font-size:1.05rem;margin:0 0 10px;font-family:var(--cav-body);font-weight:900}
+.box h2 small{font-weight:700;color:var(--cav-faint);margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;color:var(--cav-faint);font:800 .72rem var(--cav-body);text-transform:uppercase;letter-spacing:.5px;padding:6px 8px;border-bottom:1px solid var(--cav-line);position:sticky;top:0;background:#1a0f55}
+td{padding:8px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.scroll{overflow:auto;max-height:560px;border-radius:12px}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font:900 .72rem var(--cav-body);white-space:nowrap}
+.st.ok{background:rgba(46,242,192,.18);color:var(--cav-mint)}.st.warn{background:rgba(255,210,63,.18);color:var(--cav-yellow)}.st.bad{background:rgba(255,61,139,.2);color:#ff8fba}.st.off{background:rgba(255,255,255,.1);color:var(--cav-muted)}.st.info{background:rgba(169,139,255,.22);color:#cdbcff}
+.attn{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.attn li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border-left:4px solid var(--cav-line)}
+.attn li.bad{border-left-color:var(--cav-pink)}.attn li.warn{border-left-color:var(--cav-yellow)}.attn li.info{border-left-color:#a98bff}.attn li.ok{border-left-color:var(--cav-mint)}
+.attn b{display:block}.attn p{margin:2px 0 0;color:var(--cav-muted);font-size:.88rem;line-height:1.45}
+details.dett>summary{cursor:pointer;color:var(--cav-yellow);font-weight:800;font-size:.85rem;margin-top:6px}
+details.dett .in{margin-top:8px;padding:10px;border-radius:10px;background:rgba(0,0,0,.25);font-size:.85rem;line-height:1.5;color:var(--cav-muted)}
+pre,code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem}
+pre{background:rgba(0,0,0,.35);padding:10px;border-radius:10px;overflow:auto;white-space:pre-wrap;margin:6px 0}
+.filtri{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filtri>*{flex:1 1 150px;width:auto}
+.bar-h{display:grid;grid-template-columns:110px 1fr 60px;gap:8px;align-items:center;margin:5px 0;font-size:.85rem}
+.bar-h i{display:block;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--cav-violet),var(--cav-pink));min-width:2px}
+.avviso{padding:12px 14px;border-radius:14px;margin-bottom:14px;font-weight:700;line-height:1.5}
+.avviso.warn{background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.5)}.avviso.bad{background:rgba(255,61,139,.12);border:1px solid rgba(255,61,139,.5)}.avviso.info{background:rgba(169,139,255,.12);border:1px solid rgba(169,139,255,.5)}
+.vuoto{color:var(--cav-faint);padding:14px;text-align:center}
+.mod-ov{position:fixed;inset:0;z-index:300;background:rgba(5,2,20,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.mod{width:min(520px,100%);background:var(--cav-card);border:1px solid var(--cav-line-strong);border-radius:18px;padding:20px}
+.mod h3{margin:0 0 8px}.mod .az{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.cen{display:grid;place-items:center;min-height:80vh;text-align:center;padding:20px;position:relative;z-index:1}
+.cen .box{max-width:520px}
+.menu-m{display:none}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{position:static;height:auto;display:none}.side.on{display:block}.menu-m{display:inline-flex}.main{padding:14px 12px 60px}.bar-h{grid-template-columns:80px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="cav-dots">
+<div id="gate" class="cen"><div class="box"><h1 class="cav-title-shine" style="font-size:1.8rem">CAV Admin Center</h1><p id="gateMsg">Verifica dell'accesso in corso…</p><p><a class="cav-btn" href="./">Vai a CAV Hub</a></p></div></div>
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <a class="marchio" href="#dashboard">CAV Admin<small>Centro di controllo della suite</small></a>
+    <nav class="nav" id="nav" aria-label="Aree"></nav>
+    <p style="font-size:.75rem;color:var(--cav-faint);padding:10px 12px;line-height:1.5">Pagina in sola lettura, salvo le azioni su utenti (conferma richiesta). Nessuna chiave API viene mai mostrata.</p>
+    <p id="scade" style="font-size:.75rem;color:var(--cav-faint);padding:0 12px"></p>
+    <a class="cav-btn cav-btn--ghost cav-btn--small" href="./" style="margin:0 12px">← CAV Hub</a>
+    <button class="cav-btn cav-btn--pink cav-btn--small" id="esci" type="button" style="margin:8px 12px">Esci (blocca)</button>
+  </aside>
+  <main class="main">
+    <div class="bar">
+      <button class="cav-btn cav-btn--ghost cav-btn--small menu-m" id="menuM" type="button" aria-label="Menu">☰</button>
+      <h1 id="titolo"></h1>
+      <div class="cerca"><input id="cerca" type="search" placeholder="Cerca aree, tabelle, provider, controlli…" autocomplete="off" aria-label="Ricerca globale"><div id="ris" class="risultati" hidden></div></div>
+      <button class="cav-btn cav-btn--ghost cav-btn--small" id="ricarica" type="button">↻ Aggiorna</button>
+    </div>
+    <div id="agg" style="font-size:.78rem;color:var(--cav-faint);margin:-8px 0 12px"></div>
+    <div id="contenuto"></div>
+  </main>
+</div>
+<div id="modale"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=" crossorigin="anonymous"></script>
+<script src="admin.js"></script>
+</body>
+</html>

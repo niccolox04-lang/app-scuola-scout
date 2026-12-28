@@ -1,0 +1,13 @@
+.to-badge { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-sm); font-size: 0.75rem; border: 1px solid rgba(146,153,167,0.3); color: var(--c-muted); }
+.to-badge--ok { color: var(--c-white); border-color: var(--c-white); }
+.to-badge--no { color: var(--c-red-accent); border-color: var(--c-red-accent); }
+.to-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.to-item { display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-md); background: var(--c-surface); }
+.to-item-head { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; align-items: baseline; }
+.to-text { margin: 0; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.to-area { min-height: 96px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid rgba(146,153,167,0.3); background: var(--c-black); color: var(--c-text); font-size: 16px; font-family: inherit; resize: vertical; }
+.to-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.to-count { font-size: 0.75rem; color: var(--c-muted); }
+.ph-img { width: 96px; height: 96px; object-fit: cover; border-radius: var(--radius-md); background: var(--c-anthracite); }
+.ph-file { display: inline-flex; align-items: center; justify-content: center; position: relative; cursor: pointer; }
+.ph-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }

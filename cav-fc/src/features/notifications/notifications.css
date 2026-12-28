@@ -1,0 +1,13 @@
+.nt-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.nt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.nt-item { display: grid; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--c-line); border-left: 3px solid transparent; border-radius: var(--radius-md); background: var(--c-surface); }
+.nt-item--new { border-left-color: var(--c-accent); }
+.nt-meta { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
+.nt-title { margin: 0; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.15; overflow-wrap: anywhere; }
+.nt-body { margin: 0; color: var(--c-muted); overflow-wrap: anywhere; }
+.nt-read { justify-self: start; min-height: 36px; padding: 0; border: 0; background: none; color: var(--c-accent); font-weight: 700; cursor: pointer; }
+
+.db-bell { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--c-line); border-radius: var(--radius-md); background: transparent; color: var(--c-text); cursor: pointer; }
+.db-bell:hover { border-color: var(--c-accent); }
+.db-badge { position: absolute; top: -6px; right: -6px; min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--c-red); color: var(--c-white); font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center; }
+.db-head-actions { display: flex; align-items: center; gap: var(--space-2); }

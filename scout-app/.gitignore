@@ -1,0 +1,4 @@
+node_modules
+dist
+data/passo.db*
+data/prove

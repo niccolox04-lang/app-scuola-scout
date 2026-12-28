@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it" class="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0d1116"/>
+<title>CΛV Classics · latino e greco</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1116'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8b45c' stroke-width='3'/%3E%3Cpath d='M20 44 32 18l12 26' fill='none' stroke='%23ece7da' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="/icon.svg"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<style>
+  /* schermata di avvio: visibile prima ancora che parta il JavaScript */
+  html,body{margin:0;background:#0d1116}
+  #boot{position:fixed;inset:0;display:grid;place-items:center;background:#0d1116;color:#ece7da;font-family:Georgia,serif;z-index:9999}
+  #boot i{display:block;width:180px;height:2px;margin:18px auto 0;background:#2b3440;border-radius:2px;overflow:hidden}
+  #boot i:after{content:"";display:block;height:100%;width:40%;background:#d8b45c;animation:bt 1.1s ease-in-out infinite}
+  #boot b{font-weight:600;letter-spacing:.32em;font-size:20px;display:block;text-align:center}
+  @keyframes bt{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+</style>
+</head>
+<body>
+<div id="boot"><div><b>CΛV</b><i></i></div></div>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Usato dalla CLI di Supabase. Le impostazioni online si fanno nel dashboard (vedi docs/01-collegare-supabase.md).
+project_id = "cav-scacchi"
+
+[api]
+schemas = ["public"]
+
+[auth]
+site_url = "http://localhost:5180"
+additional_redirect_urls = ["http://localhost:5180/**"]
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+
+[auth.email.template.confirmation]
+subject = "Conferma la tua email per CAV-Scacchi"
+content_path = "./supabase/templates/conferma.html"
+
+[auth.email.template.recovery]
+subject = "Scegli una nuova password per CAV-Scacchi"
+content_path = "./supabase/templates/recupero.html"
+
+# Le funzioni controllano da sole il token dell'utente, chiamando il database.
+[functions.play-move]
+verify_jwt = false
+[functions.coach]
+verify_jwt = false
+[functions.avvisi]
+verify_jwt = false

@@ -1,0 +1,9 @@
+.acc-check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: 44px; cursor: pointer; }
+.acc-check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--c-red); }
+.acc-note { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--c-muted); }
+.acc-bullets { display: grid; gap: var(--space-1); padding-left: var(--space-5); }
+.acc-log { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); max-height: 240px; overflow: auto; }
+.acc-log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--c-line); }
+.acc-danger { padding: var(--space-4); border: 1px solid rgba(240, 68, 82, 0.35); border-radius: var(--radius-lg); }
+.acc-delete { min-height: 48px; padding: 0 var(--space-4); border: 1px solid var(--c-accent); border-radius: var(--radius-md); background: var(--c-red); color: var(--c-white); font-weight: 700; cursor: pointer; }
+.acc-delete:disabled { background: transparent; color: var(--c-muted); border-color: var(--c-line); cursor: not-allowed; }

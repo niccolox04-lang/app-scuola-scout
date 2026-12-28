@@ -1,0 +1,482 @@
+[
+{
+"id": "omero",
+"lang": "grc",
+"name": "Omero",
+"period": "VIII sec. a.C. (tradizione)",
+"bio": "Poeta cui sono attribuiti Iliade e Odissea. La sua identità storica e la composizione dei poemi (questione omerica) sono molto discusse.",
+"works": [
+"Iliade",
+"Odissea"
+],
+"style": "Esametro dattilico, formule ed epiteti ricorrenti, dialetto ionico con tratti eolici.",
+"passages": [
+{
+"title": "Iliade, proemio (v. 1)",
+"text": "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος"
+},
+{
+"title": "Odissea I, 1",
+"text": "ἄνδρα μοι ἔννεπε, Μοῦσα, πολύτροπον, ὃς μάλα πολλὰ"
+}
+]
+},
+{
+"id": "erodoto",
+"lang": "grc",
+"name": "Erodoto",
+"period": "V sec. a.C.",
+"bio": "Di Alicarnasso; autore delle Storie sui conflitti tra Greci e Persiani, detto «padre della storiografia».",
+"works": [
+"Storie"
+],
+"style": "Prosa ionica, narrazione ampia con digressioni etnografiche.",
+"passages": [
+{
+"title": "Storie I, 1 (incipit)",
+"text": "Ἡροδότου Ἁλικαρνησσέος ἱστορίης ἀπόδεξις ἥδε,"
+}
+]
+},
+{
+"id": "catullo",
+"lang": "lat",
+"name": "Catullo",
+"period": "I sec. a.C. (età cesariana)",
+"bio": "Poeta di Verona, esponente dei poetae novi; autore di un liber di carmi di vari metri.",
+"works": [
+"Carmina"
+],
+"style": "Lingua colta ma colloquiale, diminutivi, intensa soggettività.",
+"passages": [
+{
+"title": "Carme 85",
+"text": "Odi et amo. quare id faciam, fortasse requiris?\nnescio, sed fieri sentio et excrucior."
+},
+{
+"title": "Carme 5, 1–3",
+"text": "Vivamus, mea Lesbia, atque amemus,\nrumoresque senum severiorum\nomnes unius aestimemus assis."
+}
+]
+},
+{
+"id": "cesare",
+"lang": "lat",
+"name": "Cesare",
+"period": "100–44 a.C.",
+"bio": "Generale e uomo politico; scrisse i commentari sulla guerra gallica e sulla guerra civile.",
+"works": [
+"De bello Gallico",
+"De bello civili"
+],
+"style": "Sermo purus: sobrio, chiaro, terza persona, periodare ordinato.",
+"passages": [
+{
+"title": "De bello Gallico I, 1",
+"text": "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae, aliam Aquitani, tertiam qui ipsorum lingua Celtae, nostra Galli appellantur."
+}
+]
+},
+{
+"id": "cicerone",
+"lang": "lat",
+"name": "Cicerone",
+"period": "106–43 a.C.",
+"bio": "Oratore, avvocato e uomo politico; autore di orazioni, opere retoriche, filosofiche ed epistolario.",
+"works": [
+"Orazioni (Catilinarie, Verrine)",
+"De oratore",
+"De re publica",
+"Epistulae"
+],
+"style": "Periodo ampio ed equilibrato, ricchezza retorica, ritmo della clausola.",
+"passages": [
+{
+"title": "In Catilinam I, 1",
+"text": "Quo usque tandem abutere, Catilina, patientia nostra?"
+},
+{
+"title": "In Catilinam I, 2",
+"text": "O tempora, o mores! Senatus haec intellegit, consul videt; hic tamen vivit."
+}
+]
+},
+{
+"id": "virgilio",
+"lang": "lat",
+"name": "Virgilio",
+"period": "70–19 a.C. (età augustea)",
+"bio": "Poeta mantovano; autore di Bucoliche, Georgiche ed Eneide.",
+"works": [
+"Bucolicae",
+"Georgica",
+"Aeneis"
+],
+"style": "Esametro, sintassi elaborata, forte intertestualità omerica.",
+"passages": [
+{
+"title": "Eneide I, 1–3",
+"text": "Arma virumque cano, Troiae qui primus ab oris\nItaliam, fato profugus, Laviniaque venit\nlitora"
+},
+{
+"title": "Eneide II, 49",
+"text": "Quidquid id est, timeo Danaos et dona ferentes."
+}
+]
+},
+{
+"id": "tacito",
+"lang": "lat",
+"name": "Tacito",
+"period": "ca. 56–120 d.C.",
+"bio": "Storico e senatore; autore di Agricola, Germania, Historiae e Annales.",
+"works": [
+"Agricola",
+"Germania",
+"Historiae",
+"Annales"
+],
+"style": "Brevità (brevitas), variatio, asimmetria, tono severo.",
+"passages": [
+{
+"title": "Annales I, 1 (incipit)",
+"text": "Urbem Romam a principio reges habuere;"
+},
+{
+"title": "Agricola 1, 1",
+"text": "Clarorum virorum facta moresque posteris tradere, antiquitus usitatum, ne nostris quidem temporibus quamquam incuriosa suorum aetas omisit"
+}
+]
+},
+{
+"id": "orazio",
+"lang": "lat",
+"name": "Orazio",
+"period": "65–8 a.C. (età augustea)",
+"bio": "Poeta lirico e satirico, amico di Mecenate.",
+"works": [
+"Odi",
+"Epodi",
+"Satire",
+"Epistole"
+],
+"style": "Brevità e perfezione formale; metri lirici greci adattati al latino.",
+"passages": [
+{
+"title": "Odi I, 11, 7–8",
+"text": "dum loquimur, fugerit invida\naetas: carpe diem, quam minimum credula postero."
+},
+{
+"title": "Odi III, 30, 1",
+"text": "Exegi monumentum aere perennius"
+}
+]
+},
+{
+"id": "ovidio",
+"lang": "lat",
+"name": "Ovidio",
+"period": "43 a.C. – 17/18 d.C.",
+"bio": "Poeta elegiaco dell'età augustea, esiliato a Tomi.",
+"works": [
+"Amores",
+"Ars amatoria",
+"Metamorfosi",
+"Fasti"
+],
+"style": "Facilità, ingegno, narrazione fluida in esametri e distici elegiaci.",
+"passages": [
+{
+"title": "Metamorfosi I, 1–2",
+"text": "In nova fert animus mutatas dicere formas\ncorpora;"
+}
+]
+},
+{
+"id": "seneca",
+"lang": "lat",
+"name": "Seneca",
+"period": "ca. 4 a.C. – 65 d.C.",
+"bio": "Filosofo stoico, tragediografo e uomo politico.",
+"works": [
+"Epistulae ad Lucilium",
+"Dialogi",
+"Tragedie"
+],
+"style": "Stile brillante e sentenzioso, frasi brevi e antitesi.",
+"passages": [
+{
+"title": "Lettere a Lucilio 1, 1",
+"text": "Ita fac, mi Lucili: vindica te tibi,"
+}
+]
+},
+{
+"id": "sallustio",
+"lang": "lat",
+"name": "Sallustio",
+"period": "86–35 a.C.",
+"bio": "Storico romano, autore di monografie e di opere storiche.",
+"works": [
+"De Catilinae coniuratione",
+"Bellum Iugurthinum",
+"Historiae"
+],
+"style": "Brevitas, arcaismi, inconcinnitas.",
+"passages": [
+{
+"title": "De Catilinae coniuratione 1, 1",
+"text": "Omnes homines, qui sese student praestare ceteris animalibus, summa ope niti decet ne vitam silentio transeant veluti pecora, quae natura prona atque ventri oboedientia finxit."
+}
+]
+},
+{
+"id": "lucrezio",
+"lang": "lat",
+"name": "Lucrezio",
+"period": "ca. 98–55 a.C.",
+"bio": "Poeta epicureo, autore di un poema didascalico.",
+"works": [
+"De rerum natura"
+],
+"style": "Esametro solenne e lessico filosofico creato in latino.",
+"passages": [
+{
+"title": "De rerum natura I, 1",
+"text": "Aeneadum genetrix, hominum divomque voluptas,"
+}
+]
+},
+{
+"id": "plauto",
+"lang": "lat",
+"name": "Plauto",
+"period": "ca. 254–184 a.C.",
+"bio": "Commediografo romano di palliatae.",
+"works": [
+"Miles gloriosus",
+"Aulularia",
+"Asinaria",
+"Menaechmi"
+],
+"style": "Lingua vivace, giochi di parole, metri vari.",
+"passages": [
+{
+"title": "Asinaria 495",
+"text": "Lupus est homo homini, non homo, quom qualis sit non novit."
+}
+]
+},
+{
+"id": "terenzio",
+"lang": "lat",
+"name": "Terenzio",
+"period": "ca. 185–159 a.C.",
+"bio": "Commediografo romano, di origine africana.",
+"works": [
+"Andria",
+"Heautontimorumenos",
+"Adelphoe"
+],
+"style": "Lingua elegante e misurata, attenzione psicologica.",
+"passages": [
+{
+"title": "Heautontimorumenos 77",
+"text": "Homo sum: humani nihil a me alienum puto."
+}
+]
+},
+{
+"id": "livio",
+"lang": "lat",
+"name": "Livio",
+"period": "59 a.C. – 17 d.C.",
+"bio": "Storico romano, autore della storia di Roma dalla fondazione.",
+"works": [
+"Ab urbe condita"
+],
+"style": "Periodare ampio, tono epico e moraleggiante.",
+"passages": [
+{
+"title": "Praefatio 1",
+"text": "Facturusne operae pretium sim, si a primordio urbis res populi Romani perscripserim, nec satis scio, nec, si sciam, dicere ausim,"
+}
+]
+},
+{
+"id": "esiodo",
+"lang": "grc",
+"name": "Esiodo",
+"period": "VIII–VII sec. a.C.",
+"bio": "Poeta epico della Beozia.",
+"works": [
+"Teogonia",
+"Opere e giorni"
+],
+"style": "Esametro, tono didascalico e genealogico.",
+"passages": [
+{
+"title": "Teogonia 1",
+"text": "Μουσάων Ἑλικωνιάδων ἀρχώμεθ᾽ ἀείδειν,"
+}
+]
+},
+{
+"id": "saffo",
+"lang": "grc",
+"name": "Saffo",
+"period": "VII–VI sec. a.C.",
+"bio": "Poetessa di Lesbo, lirica monodica.",
+"works": [
+"Frammenti (Odi)"
+],
+"style": "Dialetto eolico, strofe saffica, intensità emotiva.",
+"passages": [
+{
+"title": "Frammento 31",
+"text": "φαίνεταί μοι κῆνος ἴσος θέοισιν\nἔμμεν᾽ ὤνηρ,"
+}
+]
+},
+{
+"id": "sofocle",
+"lang": "grc",
+"name": "Sofocle",
+"period": "ca. 496–406 a.C.",
+"bio": "Tragediografo ateniese.",
+"works": [
+"Antigone",
+"Edipo re",
+"Elettra"
+],
+"style": "Equilibrio formale, ironia tragica.",
+"passages": [
+{
+"title": "Antigone 332",
+"text": "πολλὰ τὰ δεινὰ κοὐδὲν ἀνθρώπου δεινότερον πέλει."
+},
+{
+"title": "Edipo re 1",
+"text": "Ὦ τέκνα, Κάδμου τοῦ πάλαι νέα τροφή,"
+}
+]
+},
+{
+"id": "euripide",
+"lang": "grc",
+"name": "Euripide",
+"period": "ca. 480–406 a.C.",
+"bio": "Tragediografo ateniese.",
+"works": [
+"Medea",
+"Baccanti",
+"Ippolito"
+],
+"style": "Psicologia dei personaggi, prologhi e deus ex machina.",
+"passages": [
+{
+"title": "Medea 1",
+"text": "Εἴθ᾽ ὤφελ᾽ Ἀργοῦς μὴ διαπτάσθαι σκάφος"
+}
+]
+},
+{
+"id": "tucidide",
+"lang": "grc",
+"name": "Tucidide",
+"period": "ca. 460–400 a.C.",
+"bio": "Storico ateniese della guerra del Peloponneso.",
+"works": [
+"Storie (La guerra del Peloponneso)"
+],
+"style": "Stile denso, antitesi, discorsi.",
+"passages": [
+{
+"title": "Storie I, 1, 1",
+"text": "Θουκυδίδης Ἀθηναῖος ξυνέγραψε τὸν πόλεμον τῶν Πελοποννησίων καὶ Ἀθηναίων,"
+}
+]
+},
+{
+"id": "platone",
+"lang": "grc",
+"name": "Platone",
+"period": "ca. 428–348 a.C.",
+"bio": "Filosofo ateniese, allievo di Socrate.",
+"works": [
+"Apologia",
+"Repubblica",
+"Simposio",
+"Fedone"
+],
+"style": "Dialogo, mito, prosa attica ricca.",
+"passages": [
+{
+"title": "Repubblica I, 327a",
+"text": "Κατέβην χθὲς εἰς Πειραιᾶ μετὰ Γλαύκωνος τοῦ Ἀρίστωνος"
+}
+]
+},
+{
+"id": "aristotele",
+"lang": "grc",
+"name": "Aristotele",
+"period": "384–322 a.C.",
+"bio": "Filosofo di Stagira, fondatore del Liceo.",
+"works": [
+"Metafisica",
+"Etica Nicomachea",
+"Politica",
+"Poetica"
+],
+"style": "Prosa tecnica, trattatistica.",
+"passages": [
+{
+"title": "Metafisica A 1",
+"text": "Πάντες ἄνθρωποι τοῦ εἰδέναι ὀρέγονται φύσει."
+},
+{
+"title": "Politica I 2",
+"text": "ὁ ἄνθρωπος φύσει πολιτικὸν ζῷον"
+}
+]
+},
+{
+"id": "senofonte",
+"lang": "grc",
+"name": "Senofonte",
+"period": "ca. 430–354 a.C.",
+"bio": "Storico e scrittore ateniese.",
+"works": [
+"Anabasi",
+"Elleniche",
+"Memorabili"
+],
+"style": "Prosa limpida, ideale per leggere.",
+"passages": [
+{
+"title": "Anabasi I, 1, 1",
+"text": "Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο,"
+}
+]
+},
+{
+"id": "demostene",
+"lang": "grc",
+"name": "Demostene",
+"period": "384–322 a.C.",
+"bio": "Oratore ateniese.",
+"works": [
+"Filippiche",
+"Olintiache",
+"Sulla corona"
+],
+"style": "Eloquenza politica, ritmo e passione.",
+"passages": [
+{
+"title": "Sulla corona 1",
+"text": "Πρῶτον μέν, ὦ ἄνδρες Ἀθηναῖοι, τοῖς θεοῖς εὔχομαι πᾶσι καὶ πάσαις,"
+}
+]
+}
+]

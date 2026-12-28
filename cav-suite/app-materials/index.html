@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+  <head>
+<script>
+/* CAV – diagnostica di avvio: se qualcosa non parte mostra il motivo invece di una schermata vuota */
+(function(){
+  function mostra(m){
+    if(document.getElementById('cavErr'))return;
+    var d=document.createElement('div');
+    d.id='cavErr';
+    d.setAttribute('role','alert');
+    d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:999;background:#3a0a1f;color:#fff;border:2px solid #ff3d8b;border-radius:16px;padding:14px 16px;font:600 14px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    d.innerHTML='<b style="font-size:15px">Qualcosa non è partito</b><br><span id="cavErrMsg"></span><br><br>'+
+      '<a href="https://cav-hub.netlify.app" style="color:#ffd23f;font-weight:800">Torna al sito CAV</a> &nbsp;·&nbsp; '+
+      '<a href="#" onclick="location.reload();return false" style="color:#2ef2c0;font-weight:800">Ricarica</a>';
+    (document.body||document.documentElement).appendChild(d);
+    document.getElementById('cavErrMsg').textContent=String(m||'errore sconosciuto');
+  }
+  window.addEventListener('error',function(e){
+    var t=e.target&&e.target.tagName;
+    if(t&&t!=='SCRIPT'&&t!=='LINK')return;
+    mostra(t?'Risorsa non caricata ('+(e.target.src||e.target.href||t)+'). Controlla la connessione.':(e.message||e.error));
+  },true);
+  window.addEventListener('unhandledrejection',function(e){mostra((e.reason&&e.reason.message)||e.reason);});
+  setTimeout(function(){
+    if(document.documentElement.dataset.ok!=='1')mostra('La pagina non si è avviata entro 12 secondi. Controlla la connessione e ricarica.');
+  },12000);
+})();
+</script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120c48" />
+    <title>Cav Materials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

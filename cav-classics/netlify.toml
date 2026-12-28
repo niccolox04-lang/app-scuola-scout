@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Queste due variabili VITE_ sono pubbliche per natura (finiscono nel sito): evita che lo scanner segreti di Netlify blocchi il deploy.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY"
+
+[functions]
+  directory = "netlify/functions"

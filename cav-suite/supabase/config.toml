@@ -1,0 +1,42 @@
+# Configurazione per Supabase LOCALE / STAGING di CAV (preparata il 06/12/2026, NON VALIDATA: Supabase CLI e Docker non sono installati).
+# NON collega nessun progetto: non contiene ne' ref di progetto, ne' chiavi, ne' secret.
+# Attenzione: `supabase functions deploy` SENZA nome pubblica tutte le funzioni. Pubblicare sempre una per volta, per nome.
+project_id = "cav-staging-locale"
+
+[api]
+enabled = true
+port = 54321
+
+[db]
+port = 54322
+major_version = 17
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"   # tetto globale; il bucket `materiali` ha il proprio limite di 5 MB (migrazione 026)
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = []
+jwt_expiry = 3600
+
+[auth.email]
+enable_signup = false        # gli utenti di prova li crea lo script con la chiave admin locale
+enable_confirmations = false # in locale gli utenti creati dall'admin hanno comunque email_confirmed_at
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+
+# Caricamento file: JWT dell'utente verificato sia dal gateway sia dalla funzione (doppio controllo).
+[functions.materiali-carica]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/materiali-carica/index.ts"
+
+# Pulizia orfani: chiamata dal cron solo con l'header x-pulizia-secret (nessun JWT utente). La protezione e' il secret.
+[functions.materiali-pulizia]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/materiali-pulizia/index.ts"

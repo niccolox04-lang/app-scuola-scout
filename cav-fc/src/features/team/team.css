@@ -1,0 +1,15 @@
+.tm-wrap { display: grid; gap: var(--space-4); }
+.tm-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.2rem); }
+.tm-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.tm-card {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center;
+  padding: var(--space-4); border-radius: var(--radius-lg); background: var(--c-surface);
+  border-left: 3px solid var(--c-red);
+}
+.tm-number { font-family: var(--font-display); font-size: 2rem; color: var(--c-red-accent); min-width: 2ch; text-align: center; }
+.tm-info { display: grid; gap: 2px; min-width: 0; }
+.tm-name { font-weight: 700; overflow-wrap: anywhere; }
+.tm-role { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
+.tm-bio { font-size: 0.85rem; color: var(--c-muted); line-height: 1.4; }
+.tm-toggle { all: unset; display: block; width: 100%; cursor: pointer; border-radius: var(--radius-lg); }
+.tm-toggle:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }

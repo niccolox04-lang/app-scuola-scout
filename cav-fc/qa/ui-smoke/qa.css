@@ -1,0 +1,1 @@
+.qa-frame { grid-template-columns: minmax(0, 1fr); max-width: 820px; margin: 0 auto; padding: 16px; display: grid; gap: 24px; }
